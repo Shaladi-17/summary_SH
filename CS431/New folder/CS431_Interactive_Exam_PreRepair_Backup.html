@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة امتحانات مقرر برمجة النظم | CS431 Interactive Exam Platform</title>
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #1e293b;
+            --bg-hover: #334155;
+            --border-color: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --primary-light: rgba(59, 130, 246, 0.15);
+            --success: #10b981;
+            --success-light: rgba(16, 185, 129, 0.15);
+            --danger: #ef4444;
+            --danger-light: rgba(239, 68, 68, 0.15);
+            --warning: #f59e0b;
+            --warning-light: rgba(245, 158, 11, 0.15);
+            --accent: #8b5cf6;
+            --code-bg: #090d16;
+            --font-main: system-ui, -apple-system, 'Segoe UI', Roboto, 'Cairo', 'Noto Sans Arabic', Tahoma, sans-serif;
+            --font-code: 'Fira Code', Consolas, 'Courier New', monospace;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f1f5f9;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --bg-hover: #f8fafc;
+            --border-color: #e2e8f0;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-light: rgba(37, 99, 235, 0.1);
+            --success: #059669;
+            --success-light: rgba(5, 150, 105, 0.1);
+            --danger: #dc2626;
+            --danger-light: rgba(220, 38, 38, 0.1);
+            --warning: #d97706;
+            --warning-light: rgba(217, 119, 6, 0.1);
+            --code-bg: #1e293b;
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .app-header {
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+        }
+
+        .brand-text h1 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .brand-text p {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border-color: var(--border-color);
+            color: var(--text-primary);
+        }
+        .btn-secondary:hover {
+            background-color: var(--bg-hover);
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        .btn-danger:hover {
+            background-color: #b91c1c;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+        .btn-success:hover {
+            background-color: #047857;
+        }
+
+        .btn-warning {
+            background-color: var(--warning);
+            color: white;
+        }
+
+        .btn-icon {
+            padding: 8px;
+            border-radius: var(--radius-sm);
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-icon:hover {
+            background-color: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 16px;
+            flex: 1;
+            width: 100%;
+        }
+
+        .view {
+            display: none;
+        }
+        .view.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .setup-hero {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 36px 32px;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .setup-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--success));
+        }
+
+        .hero-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .hero-desc {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 24px;
+            max-width: 800px;
+        }
+
+        .scope-banner {
+            background-color: var(--primary-light);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: var(--radius-md);
+            padding: 14px 18px;
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.92rem;
+            color: var(--text-primary);
+        }
+
+        .scope-badge {
+            background-color: var(--primary);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-size: 0.78rem;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .form-input, .form-select {
+            padding: 12px 16px;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .form-input:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+        }
+
+        .duration-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .duration-card {
+            background-color: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .duration-card:hover {
+            border-color: var(--text-muted);
+            transform: translateY(-2px);
+        }
+
+        .duration-card.selected {
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        .duration-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .duration-badge {
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background-color: var(--bg-hover);
+            color: var(--text-secondary);
+        }
+
+        .duration-card.selected .duration-badge {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .duration-card p {
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+        }
+
+        .exam-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .exam-layout {
+                grid-template-columns: 1fr;
+            }
+            .sidebar-col {
+                order: 2;
+            }
+        }
+
+        .exam-main {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .exam-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .timer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            font-family: var(--font-code);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 1px;
+            direction: ltr;
+        }
+
+        .timer-badge.warning {
+            color: var(--warning);
+            border-color: var(--warning);
+            background-color: var(--warning-light);
+        }
+
+        .timer-badge.danger {
+            color: var(--danger);
+            border-color: var(--danger);
+            background-color: var(--danger-light);
+            animation: pulseTimer 1s infinite alternate;
+        }
+
+        @keyframes pulseTimer {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        .question-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .badge {
+            font-size: 0.78rem;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-weight: 600;
+        }
+
+        .badge-unit {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .badge-diff-easy {
+            background-color: var(--success-light);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .badge-diff-med {
+            background-color: var(--warning-light);
+            color: var(--warning);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .badge-diff-hard {
+            background-color: var(--danger-light);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .badge-type {
+            background-color: var(--bg-hover);
+            color: var(--text-secondary);
+        }
+
+        .question-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .code-box {
+            background-color: var(--code-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            font-family: var(--font-code);
+            font-size: 0.9rem;
+            color: #38bdf8;
+            direction: ltr;
+            text-align: left;
+            overflow-x: auto;
+            margin-bottom: 24px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px 16px;
+            background-color: var(--bg-primary);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-item:hover {
+            background-color: var(--bg-hover);
+            border-color: var(--text-muted);
+        }
+
+        .option-item.selected {
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        .option-marker {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .option-item.selected .option-marker {
+            border-color: var(--primary);
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .option-text {
+            font-size: 0.96rem;
+            color: var(--text-primary);
+            flex: 1;
+        }
+
+        .calc-input-wrapper {
+            margin-bottom: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .calc-input {
+            font-family: var(--font-code);
+            direction: ltr;
+            text-align: left;
+            font-size: 1.2rem;
+            padding: 12px 16px;
+            background-color: var(--code-bg);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: #4ade80;
+            font-weight: bold;
+            letter-spacing: 1px;
+            outline: none;
+            max-width: 400px;
+        }
+
+        .calc-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .input-hint {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        .exam-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .action-group-left, .action-group-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 76px;
+        }
+
+        .sidebar-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stats-pill {
+            font-size: 0.78rem;
+            padding: 2px 8px;
+            background-color: var(--bg-primary);
+            border-radius: 9999px;
+            color: var(--text-secondary);
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+            max-height: 380px;
+            overflow-y: auto;
+            padding: 4px;
+        }
+
+        .grid-btn {
+            aspect-ratio: 1;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            font-family: var(--font-code);
+            font-size: 0.85rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: all 0.15s;
+        }
+
+        .grid-btn:hover {
+            border-color: var(--text-muted);
+            color: var(--text-primary);
+        }
+
+        .grid-btn.current {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px var(--primary);
+            color: var(--primary);
+        }
+
+        .grid-btn.answered {
+            background-color: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+
+        .grid-btn.flagged::after {
+            content: '★';
+            position: absolute;
+            top: -4px;
+            left: -2px;
+            font-size: 0.7rem;
+            color: var(--warning);
+        }
+
+        .nav-legend {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            width: 90%;
+            max-width: 500px;
+            padding: 28px;
+            box-shadow: var(--shadow-lg);
+            animation: modalPop 0.25s ease;
+        }
+
+        @keyframes modalPop {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .modal-body {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .modal-summary-box {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            margin-top: 12px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .summary-stat {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .stat-val {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .results-hero {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 24px;
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .results-hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        .score-circle {
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            background: conic-gradient(var(--success) calc(var(--percent, 0) * 1%), var(--border-color) 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .score-circle-inner {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: var(--bg-card);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .score-percent {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1;
+        }
+
+        .score-raw {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .results-meta h2 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .results-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .results-stats-row {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .stat-badge-block {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .stat-badge-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .stat-badge-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .unit-bars-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .section-header-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .unit-progress-row {
+            margin-bottom: 16px;
+        }
+
+        .unit-progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            margin-bottom: 6px;
+        }
+
+        .progress-track {
+            height: 10px;
+            background-color: var(--bg-primary);
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary);
+            border-radius: 9999px;
+            transition: width 0.8s ease;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .filter-tab {
+            padding: 8px 16px;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .filter-tab:hover {
+            color: var(--text-primary);
+        }
+
+        .filter-tab.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .filter-tab.tab-mistakes.active {
+            background-color: var(--danger);
+        }
+
+        .review-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+
+        .review-card.correct {
+            border-right: 4px solid var(--success);
+        }
+
+        .review-card.incorrect {
+            border-right: 4px solid var(--danger);
+        }
+
+        .review-card.skipped {
+            border-right: 4px solid var(--warning);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .answer-compare-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin: 16px 0;
+        }
+
+        .answer-box {
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-primary);
+        }
+
+        .answer-box.user-box.correct {
+            border-color: var(--success);
+            background-color: var(--success-light);
+        }
+
+        .answer-box.user-box.incorrect {
+            border-color: var(--danger);
+            background-color: var(--danger-light);
+        }
+
+        .answer-box.model-box {
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        .answer-box-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .answer-box-content {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .explanation-card {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-top: 14px;
+        }
+
+        .explanation-card h4 {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .explanation-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .reference-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .ref-pill {
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background-color: var(--bg-hover);
+            color: var(--text-secondary);
+        }
+
+        @media print {
+            body {
+                background-color: #fff !important;
+                color: #000 !important;
+            }
+            .app-header, .filter-tabs, .exam-actions, .btn, .sidebar-col {
+                display: none !important;
+            }
+            .results-hero, .unit-bars-container, .review-card {
+                border: 1px solid #ccc !important;
+                box-shadow: none !important;
+                page-break-inside: avoid;
+            }
+            .score-circle {
+                background: #f0f0f0 !important;
+            }
+            .code-box {
+                background: #f8f8f8 !important;
+                color: #000 !important;
+                border: 1px solid #ddd !important;
+            }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+
+    <header class="app-header">
+        <div class="brand">
+            <div class="brand-icon">431</div>
+            <div class="brand-text">
+                <h1>منصة امتحانات برمجة النظم</h1>
+                <p>CS431 System Programming | جامعة الملك سعود ومقررات النظم</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="btn-icon" id="themeToggle" title="تبديل المظهر النهاري/الليلي">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                </svg>
+            </button>
+            <button class="btn btn-secondary" id="exitExamBtn" style="display:none;" onclick="confirmExitExam()">
+                خروج من الامتحان
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- VIEW 1: SETUP SCREEN -->
+        <section id="viewSetup" class="view active">
+            <div class="setup-hero">
+                <h2 class="hero-title">منصة الامتحانات الجامعية التفاعلية (CS431)</h2>
+                <p class="hero-desc">
+                    نظام تقييم ذكي ومحاكاة دقيقة للاختبارات النصفية والنهائية لمقرر برمجة النظم، مدعوم ببنك أسئلة معياري دقيق مؤلف من 90 سؤالاً شاملاً مع الحلول النموذجية والتغذية الراجعة التفصيلية.
+                </p>
+
+                <div class="scope-banner">
+                    <span class="scope-badge">حدود المنهج المعتمدة</span>
+                    <span>
+                        يغطي الاختبار حصراً النطاق الأكاديمي: <strong>من أول محاضرة حتى نهاية موضوع اللودر واللينكر (Loaders & Linkers)</strong>، مع استبعاد كامل لمترجمات اللغات ومعالجات الماكرو.
+                    </span>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="studentName">اسم الطالب / الرقم الجامعي (اختياري):</label>
+                        <input type="text" id="studentName" class="form-input" placeholder="اكتب اسمك لحفظ كشف الدرجة...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="modelSelectMode">آلية اختيار النموذج:</label>
+                        <select id="modelSelectMode" class="form-select" onchange="toggleModelSelection()">
+                            <option value="smart">اختيار ذكي تلقائي (مضاد للتكرار عبر الجلسات)</option>
+                            <option value="manual">اختيار نموذج امتحاني محدد يدوياً</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 24px;">
+                    <label class="form-label">اختر مدة ونمط الامتحان:</label>
+                    <div class="duration-options">
+                        <div class="duration-card selected" onclick="selectDuration(20)" id="durCard20">
+                            <h3>
+                                <span>اختبار قصير (Quiz)</span>
+                                <span class="duration-badge">20 دقيقة</span>
+                            </h3>
+                            <p>12 سؤالاً مركّزاً (3 أسئلة من كل وحدة) لقياس الفهم السريع وتثبيت القواعد.</p>
+                        </div>
+                        <div class="duration-card" onclick="selectDuration(60)" id="durCard60">
+                            <h3>
+                                <span>امتحان نصفي (Midterm)</span>
+                                <span class="duration-badge">60 دقيقة</span>
+                            </h3>
+                            <p>24 سؤالاً متقدماً (6 أسئلة من كل وحدة) يحاكي تماماً الامتحانات النصفية الفعلية.</p>
+                        </div>
+                        <div class="duration-card" onclick="selectDuration(90)" id="durCard90">
+                            <h3>
+                                <span>امتحان شامل (Comprehensive)</span>
+                                <span class="duration-badge">90 دقيقة</span>
+                            </h3>
+                            <p>36 سؤالاً عميقاً (9 أسئلة من كل وحدة) تقييم شامل لجميع المسائل وحالات الحافة.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" id="manualModelGroup" style="display:none; margin-bottom: 28px;">
+                    <label class="form-label" for="manualModelSelect">اختر النموذج المحدد:</label>
+                    <select id="manualModelSelect" class="form-select">
+                    </select>
+                </div>
+
+                <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
+                    <button class="btn btn-primary" style="padding: 14px 32px; font-size: 1.05rem;" onclick="startExam()">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        بدء الامتحان الآن
+                    </button>
+                    <button class="btn btn-secondary" onclick="resumeSavedExam()" id="resumeBtn" style="display:none;">
+                        استئناف الاختبار المعلق
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: ACTIVE EXAM SCREEN -->
+        <section id="viewExam" class="view">
+            <div class="exam-topbar">
+                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                    <span class="badge badge-unit" id="examModelBadge">النموذج أ (20 دقيقة)</span>
+                    <span style="font-size: 0.9rem; color: var(--text-secondary);" id="candidateNameDisplay">الطالب: زائر</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 14px;">
+                    <div class="timer-badge" id="examTimer">20:00</div>
+                    <button class="btn btn-danger" onclick="promptSubmitModal()">تسليم الإجابات</button>
+                </div>
+            </div>
+
+            <div class="exam-layout">
+                <div class="exam-main">
+                    <div class="question-meta">
+                        <span class="badge badge-unit" id="qUnitBadge">الوحدة 1</span>
+                        <span class="badge" id="qDiffBadge">متوسط</span>
+                        <span class="badge badge-type" id="qTypeBadge">اختيار من متعدد</span>
+                        <span class="badge" id="qIndexBadge" style="margin-right: auto; background-color: var(--bg-hover);">سؤال 1 من 12</span>
+                    </div>
+
+                    <h3 class="question-title" id="qText">نص السؤال يظهر هنا...</h3>
+
+                    <div class="code-box" id="qCodeBox" style="display: none;"></div>
+
+                    <div class="options-list" id="qOptionsList"></div>
+
+                    <div class="calc-input-wrapper" id="qCalcWrapper" style="display: none;">
+                        <input type="text" class="calc-input" id="qCalcInput" placeholder="اكتب الإجابة هنا..." oninput="saveCurrentCalcAnswer()">
+                        <span class="input-hint">ملاحظة: يمكنك إدخال القيمة بالنظام السداسي عشر (Hex) أو العشري دون حساسية لحالة الأحرف (A-F).</span>
+                    </div>
+
+                    <div class="exam-actions">
+                        <div class="action-group-left">
+                            <button class="btn btn-secondary" onclick="prevQuestion()" id="prevBtn">
+                                ← السؤال السابق
+                            </button>
+                            <button class="btn btn-secondary" onclick="clearCurrentAnswer()">
+                                مسح الإجابة
+                            </button>
+                            <button class="btn btn-secondary" onclick="toggleFlagCurrent()" id="flagBtn">
+                                ⚐ تمييز للمراجعة
+                            </button>
+                        </div>
+                        <div class="action-group-right">
+                            <button class="btn btn-primary" onclick="nextQuestion()" id="nextBtn">
+                                السؤال التالي →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-col">
+                    <div class="sidebar-card">
+                        <div class="sidebar-title">
+                            <span>خريطة الأسئلة</span>
+                            <span class="stats-pill" id="navStatsPill">0 / 12</span>
+                        </div>
+                        <div class="nav-grid" id="navGrid"></div>
+                        <div class="nav-legend">
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background-color: var(--success);"></span>
+                                <span>تمت الإجابة</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background-color: var(--primary);"></span>
+                                <span>السؤال الحالي</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background-color: var(--warning);"></span>
+                                <span>مميّز للمراجعة (★)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background-color: var(--bg-primary); border: 1px solid var(--border-color);"></span>
+                                <span>لم تتم الإجابة بعد</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: RESULTS SCREEN -->
+        <section id="viewResults" class="view">
+            <div class="results-hero">
+                <div class="score-circle" id="scoreCircle">
+                    <div class="score-circle-inner">
+                        <span class="score-percent" id="resPercent">85%</span>
+                        <span class="score-raw" id="resScoreRaw">20 / 24</span>
+                    </div>
+                </div>
+                <div class="results-meta">
+                    <div style="display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
+                        <span class="badge" id="resGradeBadge" style="background-color: var(--success); color: white;">ممتاز (A)</span>
+                        <span class="badge badge-unit" id="resModelBadge">نموذج 60 دقيقة</span>
+                    </div>
+                    <h2 id="resStudentTitle">أحسنت صنعاً!</h2>
+                    <p class="results-desc" id="resPedagogicalDesc">
+                        تم تصحيح جميع إجاباتك آلياً وفق معايير كتاب Leland Beck والامتحانات الجامعية المعتمدة. اطلع على التشخيص الأكاديمي والحل النموذجي المفصل أدناه.
+                    </p>
+                    <div class="results-stats-row">
+                        <div class="stat-badge-block">
+                            <span class="stat-badge-label">الإجابات الصحيحة</span>
+                            <span class="stat-badge-value" style="color: var(--success);" id="statCorrect">0</span>
+                        </div>
+                        <div class="stat-badge-block">
+                            <span class="stat-badge-label">الإجابات الخاطئة</span>
+                            <span class="stat-badge-value" style="color: var(--danger);" id="statIncorrect">0</span>
+                        </div>
+                        <div class="stat-badge-block">
+                            <span class="stat-badge-label">الأسئلة المتخطاة</span>
+                            <span class="stat-badge-value" style="color: var(--warning);" id="statSkipped">0</span>
+                        </div>
+                        <div class="stat-badge-block">
+                            <span class="stat-badge-label">الوقت المستغرق</span>
+                            <span class="stat-badge-value" id="statTimeSpent">0 دقيقة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="unit-bars-container">
+                <div class="section-header-title">
+                    <span>تحليل الأداء حسب الوحدات الدراسية</span>
+                    <span style="font-size: 0.85rem; color: var(--text-secondary);">مؤشر الاستيعاب لكل قسم</span>
+                </div>
+                <div id="unitProgressBars"></div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+                <div class="filter-tabs" id="filterTabs">
+                    <button class="filter-tab active" onclick="setReviewFilter('all')">جميع الأسئلة</button>
+                    <button class="filter-tab tab-mistakes" onclick="setReviewFilter('mistakes')">سجل أخطائي فقط (My Mistakes)</button>
+                    <button class="filter-tab" onclick="setReviewFilter('skipped')">الأسئلة المتخطاة</button>
+                    <button class="filter-tab" onclick="setReviewFilter('u1')">الوحدة 1</button>
+                    <button class="filter-tab" onclick="setReviewFilter('u2')">الوحدة 2</button>
+                    <button class="filter-tab" onclick="setReviewFilter('u3')">الوحدة 3</button>
+                    <button class="filter-tab" onclick="setReviewFilter('u4')">الوحدة 4</button>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-secondary" onclick="window.print()">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                        </svg>
+                        طباعة كشف النتيجة
+                    </button>
+                    <button class="btn btn-primary" onclick="resetToSetup()">
+                        اختبار جديد
+                    </button>
+                </div>
+            </div>
+
+            <div id="reviewCardsList"></div>
+        </section>
+
+    </main>
+
+    <!-- Submission Modal -->
+    <div class="modal-overlay" id="submitModal">
+        <div class="modal-card">
+            <h3 class="modal-title">تأكيد تسليم الامتحان</h3>
+            <p class="modal-body" id="submitModalBody">
+                هل أنت متأكد من رغبتك في تسليم الإجابات وإنهاء الاختبار الآن؟ سيتم تصحيح الامتحان فوراً واحتساب درجتك النهائية.
+            </p>
+            <div class="modal-summary-box">
+                <div class="summary-stat">
+                    <span style="font-size:0.8rem; color:var(--text-muted);">الأسئلة المجابة:</span>
+                    <span class="stat-val" style="color:var(--success);" id="modalAnsweredCount">0</span>
+                </div>
+                <div class="summary-stat">
+                    <span style="font-size:0.8rem; color:var(--text-muted);">الأسئلة غير المجابة:</span>
+                    <span class="stat-val" style="color:var(--danger);" id="modalUnansweredCount">0</span>
+                </div>
+            </div>
+            <div class="modal-actions" style="margin-top:20px;">
+                <button class="btn btn-secondary" onclick="closeSubmitModal()">العودة للامتحان</button>
+                <button class="btn btn-danger" onclick="finalizeSubmission()">تسليم نهائي وتصحيح</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ALL_QUESTIONS = {"Q01": {"id": "Q01", "unit": 1, "unit_name_ar": "الوحدة 1: برمجيات النظم ومعمارية الآلة", "topic": "System Software vs Application Software", "type": "mcq", "difficulty": "سهل", "question_ar": "ما هي السمة الجوهرية التي تُميز برمجيات النظم (System Software) عن البرمجيات التطبيقية (Application Software)؟", "options": ["برمجيات النظم تركز على حل مشكلات المستخدم المباشرة ومكتوبة بلغات عالية المستوى فقط.", "برمجيات النظم تعتمد اعتماداً مباشراً وأساسياً على المعمارية المادية للحاسوب (Machine Architecture) وتدير موارده.", "برمجيات النظم لا تحتاج إلى إدارة الذاكرة أو التعامل مع المسجلات وتعمل بمعزل عن المعالج.", "البرمجيات التطبيقية تعتمد على بنية الآلة وتفاصيل المسجلات أكثر من برمجيات النظم."], "correct_answer": 1, "explanation_ar": "الميزة الجوهرية لبرمجيات النظم (مثل المجمع، اللودر، نظام التشغيل) هي اعتمادها الوثيق على تفاصيل معمارية الحاسوب (Machine Dependency)، مثل بنية المسجلات، أطوال الكلمات، وأنماط العنونة وصيغ التعليمات، لدعم تشغيل وتطوير البرامج الأخرى.", "source_book": "Beck 3rd Ed, p. 2-3", "source_lecture": "systemProgram BG.pdf (Slide 4)", "source_exam": "Fall 2024 Gr_A Q1.a", "skill": "فهم الفروق الأساسية بين برامج النظم والتطبيقات"}, "Q02": {"id": "Q02", "unit": 1, "unit_name_ar": "الوحدة 1: برمجيات النظم ومعمارية الآلة", "topic": "SIC Standard Registers", "type": "mcq", "difficulty": "سهل", "question_ar": "في حاسوب SIC القياسي، ما هو المسجل المخصص لحفظ عنوان التعليمة التالية التي سيتم تنفيذها، وما هو رقمه الثنائي/العشري وحجمه؟", "options": ["مسجل L (رقم 2) وحجمه 24 بت.", "مسجل PC (رقم 8) وحجمه 24 بت.", "مسجل SW (رقم 9) وحجمه 15 بت.", "مسجل B (رقم 3) وحجمه 24 بت."], "correct_answer": 1, "explanation_ar": "في معمارية SIC القياسية، عداد البرنامج هو مسجل PC (Program Counter) ورقمه 8 وحجمه 24 بت (يخزن عنوان التعليمة التالية المراد جلبها وتنفيذها). مسجل B غير موجود في SIC القياسي بل أُضيف في SIC/XE.", "source_book": "Beck 3rd Ed, p. 4", "source_lecture": "systemProgram BG.pdf (Slide 14)", "source_exam": "Fall 2019 Midterm Q1", "skill": "معرفة مسجلات SIC القياسية ووظائفها وأرقامها"}, "Q03": {"id": "Q03", "unit": 1, "unit_name_ar": "الوحدة 1: برمجيات النظم ومعمارية الآلة", "topic": "Memory Size SIC vs SIC/XE", "type": "mcq", "difficulty": "متوسط", "question_ar": "ما هو الحجم الأقصى للذاكرة التي يمكن عنونتها في معمارية SIC القياسية مقارنة بمعمارية SIC/XE المتطورة؟", "options": ["حاسوب SIC: 32 كيلوبايت (2^15 بايت) | حاسوب SIC/XE: 1 ميجابايت (2^20 بايت).", "حاسوب SIC: 64 كيلوبايت (2^16 بايت) | حاسوب SIC/XE: 2 ميجابايت (2^21 بايت).", "حاسوب SIC: 1 ميجابايت (2^20 بايت) | حاسوب SIC/XE: 16 ميجابايت (2^24 بايت).", "كلا الحاسوبين يمتلكان نفس سعة الذاكرة وهي 1 ميجابايت (2^20 بايت)."], "correct_answer": 0, "explanation_ar": "في SIC القياسي، حقل العنوان في التعليمة هو 15 بت، وبالتالي فإن سعة الذاكرة القصوى هي 2^15 = 32,768 بايت (32 KB). أما في SIC/XE، فقد توسع العنوان في الصيغة الرابعة (Format 4) إلى 20 بت، مما يسمح بعنونة 2^20 = 1,048,576 بايت (1 MB).", "source_book": "Beck 3rd Ed, p. 4, 8", "source_lecture": "systemProgram BG.pdf (Slide 13, 21)", "source_exam": "Fall 2024 Gr_B Q1.b", "skill": "المقارنة بين سعة الذاكرة في SIC و SIC/XE"}, "Q04": {"id": "Q04", "unit": 1, "unit_name_ar": "الوحدة 1: برمجيات النظم ومعمارية الآلة", "topic": "SIC/XE Floating Point Register", "type": "mcq", "difficulty": "متوسط", "question_ar": "ما هو المسجل المضاف في معمارية SIC/XE المخصص للعمليات الحسابية ذات الفاصلة العائمة (Floating-Point)، وما هو حجمه؟", "options": ["المسجل T (رقم 5) وحجمه 24 بت.", "المسجل S (رقم 4) وحجمه 24 بت.", "المسجل F (رقم 6) وحجمه 48 بت (6 بايت).", "المسجل B (رقم 3) وحجمه 48 بت."], "correct_answer": 2, "explanation_ar": "المسجل F هو مركم الفاصلة العائمة (Floating-point accumulator) ورقمه 6، ويتميز بحجم استثنائي قدره 48 بت (6 بايت = كلمتان كاملتان)، حيث يتكون تمثيل الفاصلة العائمة من بت إشارة + 11 بت أس + 36 بت للكسر.", "source_book": "Beck 3rd Ed, p. 8-9", "source_lecture": "systemProgram BG.pdf (Slide 22)", "source_exam": "Fall 2024 Gr_A Q1.c", "skill": "تحديد مسجل الفاصلة العائمة وحجمه في SIC/XE"}, "Q05": {"id": "Q05", "unit": 1, "unit_name_ar": "الوحدة 1: برمجيات النظم ومعمارية الآلة", "topic": "RSUB Instruction Format Classification", "type": "mcq", "difficulty": "متقدم", "question_ar": "وفق المرجع الأكاديمي المعتمد (Leland Beck)، ما هو التصنيف الصحيح لصيغة تعليمة العودة من البرنامج الفرعي (RSUB) في معمارية SIC و SIC/XE؟", "options": ["هي تعليمة من الصيغة الأولى (Format 1) بطول بايت واحد لأنها لا تأخذ معاملات في لغة التجميع.", "هي تعليمة من الصيغة الثانية (Format 2) بطول بايتين وتستخدم المسجل L ضمنياً.", "هي تعليمة من الصيغة الثالثة (Format 3) بطول 3 بايت (رمز العملية 4C متبوعاً بحقل إزاحة أو أصفار).", "هي تعليمة من الصيغة الرابعة (Format 4) حصراً بطول 4 بايت."], "correct_answer": 2, "explanation_ar": "تعليمة RSUB تأتي في جدول العمليات (Appendix A في كتاب Beck) كصيغة 3/4 بحجم 3 بايت وشفرتها 4C0000. إنها تعليمة Format 3 بطول 3 بايت وتستخدم العنونة المباشرة حيث يكون عنوان الهدف صفراً لأنها تأخذ عنوان العودة فعلياً من المسجل L. تصنيفها كـ Format 1 هو خطأ شائع في بعض امتحانات الطلاب.", "source_book": "Beck 3rd Ed, p. 11, 498", "source_lecture": "Assembler Design.pdf (Slide 15)", "source_exam": "Fall 2024 Gr_B Q2 & Audit Sec 2.1", "skill": "التمييز الدقيق لصيغ تعليمات SIC وعدم الخلط بين RSUB و Format 1"}, "Q06": {"id": "Q06", "unit": 1, "unit_name_ar": "الوحدة 1: برمجيات النظم ومعمارية الآلة", "topic": "Instruction Formats in SIC/XE", "type": "mcq", "difficulty": "متوسط", "question_ar": "كم يبلغ طول التعليمات في الصيغ الأربع (Format 1, 2, 3, 4) على الترتيب بالبايت في معمارية SIC/XE؟", "options": ["1 بايت، 2 بايت، 3 بايت، 4 بايت.", "1 بايت، 2 بايت، 4 بايت، 8 بايت.", "2 بايت، 3 بايت، 4 بايت، 5 بايت.", "24 بت، 48 بت، 72 بت، 96 بت."], "correct_answer": 0, "explanation_ar": "صيغ التعليمات في SIC/XE هي: Format 1 = 1 بايت (8 بت)، Format 2 = 2 بايت (16 بت)، Format 3 = 3 بايت (24 بت)، Format 4 = 4 بايت (32 بت مسبوقة بعلامة + في لغة التجميع ويكون بت e=1).", "source_book": "Beck 3rd Ed, p. 9-10", "source_lecture": "systemProgram BG.pdf (Slide 23)", "source_exam": "Spring 2025 Midterm Q1.b", "skill": "معرفة أطوال صيغ التعليمات في SIC/XE"}, "Q07": {"id": "Q07", "unit": 1, "unit_name_ar": "الوحدة 1: برمجيات النظم ومعمارية الآلة", "topic": "Addressing Modes Flags n and i", "type": "mcq", "difficulty": "سهل", "question_ar": "في تعليمة من الصيغة الثالثة أو الرابعة، إذا كانت قيمة البتات n = 0 و i = 1، فما هو نمط العنونة المستخدم وكيف يتم تمثيله في لغة التجميع؟", "options": ["عنونة غير مباشرة (Indirect Addressing) وتُمثل بالرمز '@'.", "عنونة فورية (Immediate Addressing) وتُمثل بالرمز '#'.", "عنونة بسيطة (Simple Addressing) ولا تستخدم رموزاً إضافية.", "عنونة قياسية متوافقة مع SIC القديم (SIC Standard Addressing)."], "correct_answer": 1, "explanation_ar": "عندما يكون n=0 و i=1، يكون نمط العنونة هو الفوري (Immediate Addressing)، ويسبق المعامل الرمز '#' في لغة التجميع، حيث تكون قيمة المعامل مدمجة مباشرة داخل التعليمة في حقل الإزاحة أو العنوان دون الحاجة لقراءة الذاكرة.", "source_book": "Beck 3rd Ed, p. 11", "source_lecture": "systemProgram BG.pdf (Slide 25)", "source_exam": "Spring 2025 Midterm Q1.c", "skill": "تحديد نمط العنونة الفورية من بتات n و i"}, "Q08": {"id": "Q08", "unit": 1, "unit_name_ar": "الوحدة 1: برمجيات النظم ومعمارية الآلة", "topic": "Indirect Addressing Mode", "type": "mcq", "difficulty": "متوسط", "question_ar": "في العنونة غير المباشرة (Indirect Addressing) حيث n = 1 و i = 0 ويسبق المعامل الرمز '@'، كيف يتم تحديد قيمة المعامل الفعلي في الذاكرة؟", "options": ["قيمة المعامل هي العنوان الهدف (TA) المحسوب نفسه مباشرة.", "العنوان الهدف (TA) يحتوي على عنوان آخر في الذاكرة، وقيمة المعامل مخزنة في ذلك العنوان الأخير: ((TA)).", "قيمة المعامل تُقرأ مباشرة من المسجل X مضافاً إليه الإزاحة.", "يتم جلب المعامل من مسجل الأساس B دون الرجوع للذاكرة إطلاقاً."], "correct_answer": 1, "explanation_ar": "في العنونة غير المباشرة (n=1, i=0)، التعليمة تحتوي على مؤشر (Pointer)؛ يقوم المعالج بحساب العنوان الهدف TA، ثم يذهب إلى الذاكرة عند الموقع TA ليجد العنوان الفعلي للمعامل المخزن هناك، أي Operand = ((TA)).", "source_book": "Beck 3rd Ed, p. 11-12", "source_lecture": "systemProgram BG.pdf (Slide 25)", "source_exam": "Fall 2024 Gr_A Q1.d", "skill": "فهم آلية عمل العنونة غير المباشرة"}, "Q09": {"id": "Q09", "unit": 1, "unit_name_ar": "الوحدة 1: برمجيات النظم ومعمارية الآلة", "topic": "First Byte Object Code Calculation", "type": "calc", "difficulty": "متوسط", "question_ar": "إذا علمت أن رمز العملية للتعليمة LDA هو 00 (بالسداسي عشر)، فما هي قيمة البايت الأول (أول خانتين سداسيتي عشر) في شفرة الكائن عند استخدام العنونة الفورية: LDA #3 ؟", "accepted_answers": ["01", "0x01", "1"], "explanation_ar": "رمز العملية لـ LDA هو 00h أي ثنائياً: 000000 (أعلى 6 بتات). في العنونة الفورية يكون n=0 و i=1. البايت الأول يتكون من (Opcode 6-bits) مدمجاً مع البتين n و i: [0000 00][0 1] = 0000 0001 ثنائياً = 01 بالسداسي عشر.", "source_book": "Beck 3rd Ed, p. 12", "source_lecture": "systemProgram BG.pdf (Slide 26)", "source_exam": "Fall 2024 Gr_B Q3", "skill": "حساب البايت الأول لشفرة الكائن بدمج رمز العملية مع بتي n و i"}, "Q10": {"id": "Q10", "unit": 1, "unit_name_ar": "الوحدة 1: برمجيات النظم ومعمارية الآلة", "topic": "First Byte Calculation with Indirect Addressing", "type": "calc", "difficulty": "متوسط", "question_ar": "إذا كان رمز العملية لتعليمة القفز إلى برنامج فرعي JSUB هو 48h، فما هي قيمة البايت الأول من شفرة الكائن بالسداسي عشر عند استخدام العنونة غير المباشرة: JSUB @RETADR ؟", "accepted_answers": ["4A", "4a", "0x4A", "0x4a"], "explanation_ar": "الرمز 48h ثنائياً هو 0100 1000. أعلى 6 بتات هي: 0100 10. العنونة غير المباشرة تعني n=1 و i=0. البايت الأول: [0100 10][1 0] = 0100 1010 ثنائياً = 4A بالسداسي عشر.", "source_book": "Beck 3rd Ed, p. 12", "source_lecture": "systemProgram BG.pdf (Slide 26)", "source_exam": "Spring 2025 Midterm Q2", "skill": "حساب البايت الأول في شفرة الكائن للتعليمة غير المباشرة"}, "Q11": {"id": "Q11", "unit": 1, "unit_name_ar": "الوحدة 1: برمجيات النظم ومعمارية الآلة", "topic": "Format 2 Instruction Encoding", "type": "calc", "difficulty": "سهل", "question_ar": "تعليمة الصيغة الثانية CLEAR X تقوم بتصفير المسجل X. إذا علمت أن رمز عملية CLEAR هو B4h، ورقم المسجل X هو 1، فما هي شفرة الكائن الكاملة المكونة من بايتين (4 خانات سداسي عشر) لهذه التعليمة؟", "accepted_answers": ["B410", "b410", "0xB410"], "explanation_ar": "التعليمات من الصيغة 2 تتكون من بايتين: البايت الأول هو رمز العملية (B4)، والبايت الثاني مقسم إلى خانتين: r1 (رقم المسجل الأول = 1 للمسجل X) و r2 (رقم المسجل الثاني = 0 لعدم وجود مسجل ثانٍ). إذن شفرة الكائن هي B410.", "source_book": "Beck 3rd Ed, p. 10", "source_lecture": "systemProgram BG.pdf (Slide 24)", "source_exam": "CS431 MedTerm1Fall 2025 ans", "skill": "تشفير تعليمات الصيغة الثانية Format 2"}, "Q12": {"id": "Q12", "unit": 1, "unit_name_ar": "الوحدة 1: برمجيات النظم ومعمارية الآلة", "topic": "Format 2 Instruction Encoding with Two Registers", "type": "calc", "difficulty": "سهل", "question_ar": "تعليمة المقارنة بين المسجلات COMPR A, S من الصيغة الثانية. إذا كان رمز العملية هو A0h، ورقم المسجل A هو 0، ورقم المسجل S هو 4، فما هي شفرة الكائن الكاملة (4 خانات سداسي عشر)؟", "accepted_answers": ["A004", "a004", "0xA004"], "explanation_ar": "تتكون شفرة Format 2 من: Opcode (A0) متبوعاً بـ r1 (المسجل A رقمه 0) ثم r2 (المسجل S رقمه 4). الناتج هو A004.", "source_book": "Beck 3rd Ed, p. 10", "source_lecture": "systemProgram BG.pdf (Slide 24)", "source_exam": "Fall 2024 Gr_A", "skill": "تشفير تعليمات Format 2 ذات المسجلين"}, "Q13": {"id": "Q13", "unit": 1, "unit_name_ar": "الوحدة 1: برمجيات النظم ومعمارية الآلة", "topic": "PC-Relative Displacement Range", "type": "mcq", "difficulty": "متوسط", "question_ar": "في العنونة النسبية لعداد البرنامج (PC-Relative Addressing) بصيغة Format 3، حقل الإزاحة (disp) يتكون من 12 بت بمكمل الاثنين (2's complement). ما هو المدى المسموح به للإزاحة بالنظام العشري؟", "options": ["من 0 إلى 4095.", "من -2048 إلى +2047.", "من -4096 إلى +4095.", "من -1024 إلى +1023."], "correct_answer": 1, "explanation_ar": "بما أن الإزاحة تتكون من 12 بت بمكمل الاثنين، فإن المدى المتاح هو من -2^(11) إلى +2^(11) - 1، أي من -2048 إلى +2047 عشرياً (ويقابله بالسداسي عشر من 800h إلى 7FFh).", "source_book": "Beck 3rd Ed, p. 11", "source_lecture": "systemProgram BG.pdf (Slide 26)", "source_exam": "Fall 2019 Final Q1", "skill": "معرفة مدى الإزاحة في العنونة النسبية لعداد البرنامج"}, "Q14": {"id": "Q14", "unit": 1, "unit_name_ar": "الوحدة 1: برمجيات النظم ومعمارية الآلة", "topic": "Base-Relative Displacement Range", "type": "mcq", "difficulty": "متوسط", "question_ar": "في العنونة النسبية لمسجل الأساس (Base-Relative Addressing) بصيغة Format 3، حقل الإزاحة يتكون من 12 بت كعدد موجب غير موقع (Unsigned). ما هو المدى المسموح به للإزاحة بالنظام العشري؟", "options": ["من -2048 إلى +2047.", "من 0 إلى 4095.", "من 0 إلى 2047.", "من 0 إلى 65535."], "correct_answer": 1, "explanation_ar": "في العنونة النسبية لمسجل الأساس (b=1, p=0)، تُعامل الإزاحة (disp = TA - B) كعدد صحيح موجب غير موقع من 12 بت، لذا يكون مداها من 0 إلى 2^12 - 1 أي من 0 إلى 4095 (ومن 000h إلى FFFh بالسداسي عشر).", "source_book": "Beck 3rd Ed, p. 11", "source_lecture": "systemProgram BG.pdf (Slide 27)", "source_exam": "Fall 2024 Gr_B", "skill": "معرفة مدى الإزاحة في العنونة النسبية لمسجل الأساس"}, "Q15": {"id": "Q15", "unit": 1, "unit_name_ar": "الوحدة 1: برمجيات النظم ومعمارية الآلة", "topic": "Negative Displacement Calculation", "type": "calc", "difficulty": "متقدم", "question_ar": "أثناء تجميع تعليمة قفز نسبي لعداد البرنامج، كان عنوان التعليمة التالية (قيمة PC الحالية) هو 001D، وعنوان الهدف المقفوز إليه هو 0006. ما هي قيمة الإزاحة السداسية عشر المكونة من 3 خانات بنظام مكمل الاثنين لـ 12 بت (disp)؟", "accepted_answers": ["FE9", "fe9", "0xFE9", "0xfe9"], "explanation_ar": "لحساب الإزاحة: disp = TA - PC = 0006 - 001D = -0017h (بالعشري -23). بنظام مكمل الاثنين لـ 12 بت: 2^12 - 23 = 4096 - 23 = 4073 عشرياً. بالتحويل للسداسي عشر: 4073 / 256 = 15 (F)، الباقي 233 = E9h. إذن الإزاحة هي FE9.", "source_book": "Beck 3rd Ed, p. 13", "source_lecture": "systemProgram BG.pdf (Slide 28)", "source_exam": "Fall 2024 Gr_A & Audited Sec 2.1", "skill": "حساب الإزاحة السالبة بمكمل الاثنين في العنونة النسبية لعداد البرنامج"}, "Q16": {"id": "Q16", "unit": 1, "unit_name_ar": "الوحدة 1: برمجيات النظم ومعمارية الآلة", "topic": "Target Address Calculation", "type": "calc", "difficulty": "متوسط", "question_ar": "تعليمة Format 3 شفرتها 032014h، وبتات التحكم بها هي: p=1, b=0, x=0 (نسبية لعداد البرنامج دون فهرسة). إذا كانت قيمة PC الحالية هي 003000h، فما هو العنوان المستهدف (Target Address) بالسداسي عشر؟", "accepted_answers": ["003014", "3014", "0x003014", "0x3014"], "explanation_ar": "شفرة التعليمة 032014h تنتهي بالإزاحة 014h (آخر 12 بت). وبما أن p=1 و b=0، فإن نمط العنونة هو PC-relative، وقاعدة الحساب هي: TA = (PC) + disp = 003000h + 014h = 003014h.", "source_book": "Beck 3rd Ed, p. 12-14", "source_lecture": "systemProgram BG.pdf (Slide 27)", "source_exam": "Fall 2024 Gr_A Q3", "skill": "حساب العنوان الهدف انطلاقاً من شفرة الكائن وقيمة عداد البرنامج"}, "Q17": {"id": "Q17", "unit": 1, "unit_name_ar": "الوحدة 1: برمجيات النظم ومعمارية الآلة", "topic": "Floating Point Representation", "type": "mcq", "difficulty": "متوسط", "question_ar": "في معمارية SIC/XE، يتم تمثيل أرقام الفاصلة العائمة في 48 بت. ما هو التقسيم الدقيق لهذه الخانات الثنائية؟", "options": ["1 بت للإشارة، 11 بت للأس (Exponent منحاز بـ 1024)، و 36 بت للكسر (Fraction).", "1 بت للإشارة، 8 بت للأس (Exponent منحاز بـ 127)، و 39 بت للكسر.", "2 بت للإشارة، 10 بت للأس، و 36 بت للكسر.", "1 بت للإشارة، 15 بت للأس، و 32 بت للكسر."], "correct_answer": 0, "explanation_ar": "وفق مواصفات SIC/XE (Beck ص 8): الطول 48 بت؛ البت 0 للإشارة (s)، يليه 11 بت للأس (e) بنظام excess-1024 (من 0 إلى 2047)، يليه 36 بت للكسر (f) كقيمة بين 0.5 و 1.0 (normalized fraction).", "source_book": "Beck 3rd Ed, p. 8", "source_lecture": "systemProgram BG.pdf (Slide 22)", "source_exam": "Fall 2019 Midterm Q1", "skill": "معرفة بنية الفاصلة العائمة في SIC/XE"}, "Q18": {"id": "Q18", "unit": 1, "unit_name_ar": "الوحدة 1: برمجيات النظم ومعمارية الآلة", "topic": "Endianness in SIC", "type": "tf", "difficulty": "متوسط", "question_ar": "حاسوب SIC القياسي يخزن الكلمة المكونة من 24 بت بحيث يُحفظ البايت الأكثر أهمية (Most Significant Byte) في أدنى عنوان في الذاكرة، أي أنه يتبع ترتيب Big-Endian أصولياً.", "options": ["صح", "خطأ"], "correct_answer": 0, "explanation_ar": "العبارة صحيحة تماماً. كتاب Leland Beck (صفحة 5) ينص بوضوح: 'Bytes are stored consecutively within words... The most significant byte is stored at the lowest numbered address' وهو التعريف القياسي لترتيب Big-Endian. وجود كلمة 'Little Endian' في إحدى شرائح المحاضرة كان خطأً مطبعياً تم تصحيحه وتدقيقه.", "source_book": "Beck 3rd Ed, p. 5", "source_lecture": "systemProgram BG.pdf (Slide 12 vs Beck p. 5)", "source_exam": "Audited Report Sec 2.1", "skill": "التحقق من ترتيب البايتات (Endianness) وفق المرجع الأكاديمي"}, "Q19": {"id": "Q19", "unit": 1, "unit_name_ar": "الوحدة 1: برمجيات النظم ومعمارية الآلة", "topic": "Indexed Addressing with Format 4", "type": "tf", "difficulty": "سهل", "question_ar": "في معمارية SIC/XE، يمكن دمج العنونة المفهرسة (Indexed Addressing حيث x=1) مع تعليمة من الصيغة الرابعة (Format 4 حيث e=1) ويكون العنوان المستهدف هو: TA = Address + (X).", "options": ["صح", "خطأ"], "correct_answer": 0, "explanation_ar": "العبارة صحيحة. يمكن استخدام الفهرسة مع الصيغة الرابعة، حيث يتم جمع القيمة المباشرة للعنوان (حقل الـ 20 بت) مع محتوى مسجل الفهرس X لحساب العنوان الهدف.", "source_book": "Beck 3rd Ed, p. 11", "source_lecture": "systemProgram BG.pdf (Slide 26)", "source_exam": "Spring 2025 Midterm", "skill": "فهم توافق العنونة المفهرسة مع الصيغة الرابعة"}, "Q20": {"id": "Q20", "unit": 1, "unit_name_ar": "الوحدة 1: برمجيات النظم ومعمارية الآلة", "topic": "Immediate Addressing Behavior", "type": "tf", "difficulty": "سهل", "question_ar": "في العنونة الفورية (Immediate Addressing حيث n=0 و i=1)، يقوم المعالج بالوصول إلى الذاكرة الرئيسية لجلب المعامل من العنوان المحسوب.", "options": ["صح", "خطأ"], "correct_answer": 1, "explanation_ar": "العبارة خطأ. في العنونة الفورية، قيمة المعامل هي العنوان المستهدف TA نفسه (The operand is the target address itself)، ولا يقوم المعالج بإجراء أي قراءة من الذاكرة الرئيسية، مما يوفر وقتاً ودورة ناقل.", "source_book": "Beck 3rd Ed, p. 11", "source_lecture": "systemProgram BG.pdf (Slide 25)", "source_exam": "Spring 2025 Q1.a", "skill": "فهم السلوك التنفيذي للعنونة الفورية وتفادي الوصول غير الضروري للذاكرة"}, "Q21": {"id": "Q21", "unit": 1, "unit_name_ar": "الوحدة 1: برمجيات النظم ومعمارية الآلة", "topic": "Instruction Bug STA vs STCH", "type": "error", "difficulty": "متقدم", "question_ar": "قام مبرمج بكتابة حلقة تكرارية لنسخ مصفوفة محارف طولها 100 بايت بايت-بايت، واستخدم داخل الحلقة التعليمة: STA BUFFER, X بدلاً من STCH BUFFER, X. ما هو الخلل الفني القاتل الذي سيحدث؟", "options": ["لن يحدث أي خطأ وستعمل الحلقة بشكل أسرع.", "تعليمة STA تخزن كلمة كاملة (24 بت = 3 بايت)، وبالتالي ستقوم في كل خطوة بالكتابة فوق المحرفين التاليين في المصفوفة مما يفسد البيانات (Buffer Overflow).", "ستتوقف الآلة فوراً بسبب حدوث مقاطعة غير مسموح بها لأن STA لا تدعم الفهرسة X.", "ستقوم STA بنسخ البايت الأول فقط وتهمل الباقي تماماً مثل STCH."], "correct_answer": 1, "explanation_ar": "الخلل الجوهري هو أن STA تخزن محتوى مسجل A كاملاً المكون من 3 بايت (كلمة كاملة). فعندما تزيد قيمة X بمقدار 1 في كل دورة، تقوم STA بالكتابة على البايت المستهدف بالإضافة إلى البايتين اللذين يليه مباشرة، مما يدمر محتويات المصفوفة. التعليمة الصحيحة لمعالجة المحارف المفردة هي STCH (Store Character) التي تخزن البايت الأيمن فقط (Rightmost byte).", "source_book": "Beck 3rd Ed, p. 6, 17", "source_lecture": "Assembler Design.pdf (Slide 18)", "source_exam": "MedTerm1Fall 2025 ans & Audit Sec 3.1", "skill": "اكتشاف الأخطاء البرمجية الناتجة عن الخلط بين تعليمات الكلمة (STA) والمحرف (STCH)"}, "Q22": {"id": "Q22", "unit": 1, "unit_name_ar": "الوحدة 1: برمجيات النظم ومعمارية الآلة", "topic": "CISC vs RISC Architecture", "type": "mcq", "difficulty": "متوسط", "question_ar": "أي من الخصائص التالية تُمثل سمة أساسية من سمات معمارية الحواسب ذات طاقم التعليمات المختزل (RISC Architecture)؟", "options": ["وفرة أنماط العنونة المعقدة وتفاوت أطوال التعليمات بشكل كبير.", "تعليمات ذات طول ثابت وتنفذ في دورة ساعة واحدة، مع اعتماد معمارية Load/Store الصارمة.", "إمكانية إجراء جميع العمليات الحسابية والمنطقية مباشرة على معاملات في الذاكرة دون تحميلها في المسجلات.", "قلة عدد المسجلات للأغراض العامة والاعتماد على الذاكرة لتخزين الوسائط المؤقتة."], "correct_answer": 1, "explanation_ar": "معمارية RISC تتميز بتعليمات ذات طول موحد وثابت، وتنفيذ يستغرق دورة ساعة واحدة، ومعمارية Load/Store حيث لا تتعامل مع الذاكرة إلا تعليمات التحميل والتخزين فقط، وتتم سائر العمليات الحسابية داخل عدد كبير من المسجلات.", "source_book": "Beck 3rd Ed, p. 15-20", "source_lecture": "systemProgram BG.pdf (Slide 30-33)", "source_exam": "Fall 2024 Gr_B", "skill": "التمييز بين معماريات RISC و CISC"}, "Q23": {"id": "Q23", "unit": 1, "unit_name_ar": "الوحدة 1: برمجيات النظم ومعمارية الآلة", "topic": "Standard SIC Indexed Addressing", "type": "mcq", "difficulty": "سهل", "question_ar": "في حاسوب SIC القياسي، كيف يتم حساب العنوان المستهدف (Target Address) إذا كان بت الفهرسة x = 1 في التعليمة؟", "options": ["TA = Address + (PC)", "TA = Address + (B)", "TA = Address + (X)", "TA = (Address) + (X)"], "correct_answer": 2, "explanation_ar": "في SIC القياسي، صيغة التعليمة تحتوي على بت الفهرسة x يليه حقل العنوان (15 بت). إذا كان x=1، فإن العنوان المستهدف يحسب بجمع العنوان الموجود في التعليمة مع محتوى مسجل الفهرس X: TA = Address + (X).", "source_book": "Beck 3rd Ed, p. 6", "source_lecture": "systemProgram BG.pdf (Slide 15)", "source_exam": "Fall 2024 Gr_B Q1.b", "skill": "فهم العنونة المفهرسة في SIC القياسي"}, "Q24": {"id": "Q24", "unit": 2, "unit_name_ar": "الوحدة 2: لغة التجميع وتصميم المجمع", "topic": "Machine Instructions vs Directives", "type": "mcq", "difficulty": "سهل", "question_ar": "ما هو الفارق الجوهري بين تعليمة الآلة (Machine Instruction) وتوجيه المجمع (Assembler Directive / Pseudo-instruction)؟", "options": ["تعليمة الآلة تُترجم مباشرة إلى شفرة قابلة للتنفيذ بواسطة المعالج، بينما التوجيه هو أمر للمجمع نفسه أثناء عملية التجميع ولا يُنفذ مباشرة من المعالج.", "التوجيه يُترجم دائماً إلى شفرة آلة ثنائية، بينما تعليمة الآلة لا تولد أي شفرة كائن.", "كلاهما متطابق وظيفياً والفرق هو فقط في طريقة كتابة المعاملات.", "التوجيهات تُنفذ في مرحلة التشغيل (Runtime)، وتعليمات الآلة تُنفذ أثناء التجميع (Compile time)."], "correct_answer": 0, "explanation_ar": "تعليمات الآلة (مثل LDA, JSUB) تُترجم إلى شفرة آلة (Machine Code) وتُنفذ بواسطة عتاد المعالج في زمن التشغيل. أما توجيهات المجمع (مثل START, END, RESW) فهي أوامر توجه المجمع نفسه لكيفية إدارة الذاكرة، حجز المواقع، وتعريف الرموز أثناء التجميع ولا تترجم إلى تعليمات قابلة للتنفيذ.", "source_book": "Beck 3rd Ed, p. 43-44", "source_lecture": "Assembler Design.pdf (Slide 5)", "source_exam": "Fall 2024 Gr_A Q1.a", "skill": "التمييز بين تعليمات الآلة وتوجيهات المجمع"}, "Q25": {"id": "Q25", "unit": 2, "unit_name_ar": "الوحدة 2: لغة التجميع وتصميم المجمع", "topic": "START Directive", "type": "mcq", "difficulty": "سهل", "question_ar": "في بداية برنامج التجميع، ماذا يُحقق التوجيه: COPY START 2000 ؟", "options": ["يقوم بحجز 2000 بايت في الذاكرة لتخزين متغير باسم COPY.", "يحدد اسم البرنامج بوصفه COPY، ويُهيئ عداد المواقع (LOCCTR) بالقيمة الابتدائية 2000 بالسداسي عشر.", "يأمر المعالج بالقفز فوراً لتنفيذ التعليمة الموجودة في العنوان 2000.", "يقوم بتعريف مصفوفة بطول 2000 عنصر تبدأ عند العنوان COPY."], "correct_answer": 1, "explanation_ar": "التوجيه START يأخذ اسم البرنامج في حقل العنوان (Label = COPY) والعنوان الابتدائي في حقل المعامل (2000h)، ويقوم المجمع بتهيئة عداد المواقع LOCCTR بهذه القيمة لتحديد عنوان انطلاق البرنامج في الذاكرة.", "source_book": "Beck 3rd Ed, p. 44", "source_lecture": "Assembler Design.pdf (Slide 6)", "source_exam": "Fall 2019 Midterm", "skill": "فهم توجيه START وتهيئة LOCCTR"}, "Q26": {"id": "Q26", "unit": 2, "unit_name_ar": "الوحدة 2: لغة التجميع وتصميم المجمع", "topic": "RESW vs RESB Memory Allocation", "type": "calc", "difficulty": "متوسط", "question_ar": "إذا ورد في برنامج تجميع التوجيهان التاليان:\nBUFFER RESB 1024\nTABLE  RESW 100\nكم عدد البايتات المحجوزة لكل منهما بنظام العد السداسي عشر (Hexadecimal) على الترتيب؟", "options": ["BUFFER: 400h بايت | TABLE: 12Ch بايت.", "BUFFER: 1024h بايت | TABLE: 300h بايت.", "BUFFER: 400h بايت | TABLE: 300h بايت.", "BUFFER: 200h بايت | TABLE: 100h بايت."], "correct_answer": 0, "explanation_ar": "التوجيه RESB 1024 يحجز 1024 بايت، وبالتحويل للسداسي عشر: 1024 = 400h بايت. التوجيه RESW 100 يحجز 100 كلمة، وبما أن الكلمة في SIC تساوي 3 بايت، فإن إجمالي البايتات = 100 × 3 = 300 بايت عشرياً. بالتحويل للسداسي عشر: 300 = 12Ch بايت (حيث 1×256 + 2×16 + 12 = 300).", "source_book": "Beck 3rd Ed, p. 44", "source_lecture": "Assembler Design.pdf (Slide 7)", "source_exam": "Fall 2024 Gr_A Q2", "skill": "حساب المساحة المحجوزة بالبايت والسداسي عشر لتوجيهي RESB و RESW"}, "Q27": {"id": "Q27", "unit": 2, "unit_name_ar": "الوحدة 2: لغة التجميع وتصميم المجمع", "topic": "RESW and RESB Object Code Generation", "type": "mcq", "difficulty": "متقدم", "question_ar": "ما هو التأثير الفعلي لتوجيهات حجز الذاكرة غير المهيأة (مثل RESW 5 أو RESB 20) على سجل النص (Text Record) في برنامج الكائن؟", "options": ["تولد أصفاراً في شفرة الكائن داخل سجل النص الحالي بعدد البايتات المحجوزة.", "لا تولد أي شفرة كائن على الإطلاق، وتتسبب في إنهاء سجل النص الحالي وبدء سجل نص جديد بعد المساحة المحجوزة لتجنب إهدار حجم الملف.", "تُسجل كتعليمات خاصة من الصيغة Format 1 في سجل الكائن.", "تضاف مباشرة إلى سجل التعديل Modification Record لتصفير الذاكرة أثناء التحميل."], "correct_answer": 1, "explanation_ar": "توجيهات RESW و RESB لا تولد شفرة كائن (No object code generated). وظيفتها فقط زيادة LOCCTR بمقدار المساحة المحجوزة. وعندما يصادف المجمع هذه التوجيهات، يقوم بإنهاء سجل النص الحالي (T-Record) وكتابته، ثم يبدأ سجل نص جديد عند أول تعليمة أو ثابت يلي الفجوة المحجوزة.", "source_book": "Beck 3rd Ed, p. 45, 57", "source_lecture": "Assembler Design.pdf (Slide 16)", "source_exam": "Audited Report Sec 2.2", "skill": "فهم سلوك المجمع وسجلات النص عند مواجهة RESW و RESB"}, "Q28": {"id": "Q28", "unit": 2, "unit_name_ar": "الوحدة 2: لغة التجميع وتصميم المجمع", "topic": "BYTE C Constant Encoding", "type": "calc", "difficulty": "سهل", "question_ar": "إذا كان لدينا التوجيه: EOFBYTE BYTE C'EOF' ، فما هي شفرة الكائن المولدة بالسداسي عشر، وكم مقدار الزيادة التي ستطرأ على LOCCTR بالبايت؟", "accepted_answers": ["454F46", "0x454F46"], "explanation_ar": "الثابت المحرفي C'EOF' يتكون من 3 محارف: 'E' وشفرتها في ASCII هي 45h، 'O' وشفرتها 4Fh، و 'F' وشفرتها 46h. شفرة الكائن الناتجة هي 454F46h، وعدد البايتات هو 3 بايت، لذا يزداد LOCCTR بمقدار 3.", "source_book": "Beck 3rd Ed, p. 44", "source_lecture": "Assembler Design.pdf (Slide 8)", "source_exam": "cs431MidTerm fall24 ANS", "skill": "حساب شفرة الكائن والزيادة في LOCCTR للثوابت المحرفية"}, "Q29": {"id": "Q29", "unit": 2, "unit_name_ar": "الوحدة 2: لغة التجميع وتصميم المجمع", "topic": "BYTE X Constant Encoding", "type": "calc", "difficulty": "سهل", "question_ar": "في التوجيه: TEST BYTE X'F1E2' ، كم بايت سيتم حجزها في الذاكرة (كم تبلغ الزيادة في LOCCTR) وما هي شفرة الكائن الناتجة؟", "options": ["حجز 4 بايت، وشفرة الكائن F1E2.", "حجز 2 بايت، وشفرة الكائن F1E2.", "حجز 1 بايت، وشفرة الكائن F1.", "حجز 3 بايت، وشفرة الكائن 00F1E2."], "correct_answer": 1, "explanation_ar": "الثابت السداسي عشر X'F1E2' يحتوي على 4 خانات سداسي عشر. كل خانتين سداسيتي عشر تمثلان بايت واحد (8 بت)، وبالتالي فإن الطول هو 2 بايت، وشفرة الكائن هي F1E2 تماماً كما هي مكتوبة.", "source_book": "Beck 3rd Ed, p. 44", "source_lecture": "Assembler Design.pdf (Slide 8)", "source_exam": "Spring 2025 Midterm", "skill": "حساب حجم وشفرة الثوابت السداسية عشر X"}, "Q30": {"id": "Q30", "unit": 2, "unit_name_ar": "الوحدة 2: لغة التجميع وتصميم المجمع", "topic": "WORD Directive Encoding", "type": "calc", "difficulty": "سهل", "question_ar": "ما هي شفرة الكائن الناتجة عن التوجيه: THREE WORD 3 المكونة من 24 بت (6 خانات سداسي عشر)؟", "accepted_answers": ["000003", "0x000003"], "explanation_ar": "التوجيه WORD يقوم بتوليد ثابت عددي صحيح بحجم كلمة كاملة (Word = 3 بايت = 24 بت = 6 خانات سداسي عشر). الرقم 3 بالسداسي عشر مع الحشو بالأصفار لليمين واليسار هو: 000003.", "source_book": "Beck 3rd Ed, p. 44", "source_lecture": "Assembler Design.pdf (Slide 9)", "source_exam": "Fall 2024 Gr_B", "skill": "توليد شفرة الكائن لتوجيه WORD"}, "Q31": {"id": "Q31", "unit": 2, "unit_name_ar": "الوحدة 2: لغة التجميع وتصميم المجمع", "topic": "Forward Reference Problem", "type": "mcq", "difficulty": "متوسط", "question_ar": "ما هي معضلة 'المرجع الأمامي' (Forward Reference Problem) التي تمنع المجمع البسيط ذا المرور الواحد من إتمام ترجمة البرنامج مباشرة؟", "options": ["عدم معرفة رموز العمليات لتعليمات لغة التجميع إلا بعد انتهاء البرنامج.", "إشارة تعليمة معينة إلى عنوان رمزي (Label) تم تعريفه في سطر لاحق في البرنامج ولم يتم بعد تحديد عنوانه في الذاكرة.", "عدم إمكانية كتابة سجلات النص إلا في نهاية ملف الكائن.", "حدوث تداخل دائم بين مسجلات المعالج وتوجيهات المجمع."], "correct_answer": 1, "explanation_ar": "تحدث مشكلة المرجع الأمامي عندما تستخدم تعليمة (مثل JEQ ENDFIL أو LDA TOTAL) اسماً رمزياً يقع تعريفه في أسطر تالية. أثناء المرور الواحد، لا يملك المجمع عنوان هذا الرمز لأنه لم يصل إلى تعريفه بعد، مما يستدعي تصميم المجمع بمرورين (Two-Pass Assembler) أو استخدام تقنية الترقيع اللاحق (Backpatching).", "source_book": "Beck 3rd Ed, p. 45-46", "source_lecture": "Assembler Design.pdf (Slide 10)", "source_exam": "Fall 2019 Midterm", "skill": "فهم معضلة المرجع الأمامي وحتمية تصميم المجمع بمرورين"}, "Q32": {"id": "Q32", "unit": 2, "unit_name_ar": "الوحدة 2: لغة التجميع وتصميم المجمع", "topic": "Pass 1 Primary Tasks", "type": "mcq", "difficulty": "سهل", "question_ar": "أي من المهام التالية تُعد الوظيفة الأساسية للمرور الأول (Pass 1) في المجمع ثنائي المرور؟", "options": ["توليد شفرة الكائن السداسية عشرة وحساب الإزاحات.", "بناء جدول الرموز (SYMTAB) بتعيين العناوين لجميع الأسماء الرمزية، وتتبع عداد المواقع (LOCCTR).", "كتابة سجلات النص (Text Records) وسجل التعديل (Modification Record).", "طباعة كشف التجميع النهائي شاملاً جميع أخطاء العنونة."], "correct_answer": 1, "explanation_ar": "الهدف الأساسي للمرور الأول (Pass 1) هو قراءة أسطر المصدر، تتبع عداد المواقع LOCCTR، تعيين العناوين لجميع الملصقات الرمزية وحفظها في جدول الرموز SYMTAB، والتحقق من عدم تكرار الرموز، بالإضافة لكتابة ملف وسيط (Intermediate file). توليد شفرة الكائن والسجلات هو وظيفة Pass 2.", "source_book": "Beck 3rd Ed, p. 46-49", "source_lecture": "Assembler Design.pdf (Slide 11)", "source_exam": "Fall 2019 Final Q1", "skill": "تحديد وظائف المرور الأول Pass 1 بدقة"}, "Q33": {"id": "Q33", "unit": 2, "unit_name_ar": "الوحدة 2: لغة التجميع وتصميم المجمع", "topic": "Pass 2 Primary Tasks", "type": "mcq", "difficulty": "سهل", "question_ar": "أي من العمليات التالية تقع حصراً ضمن مسؤوليات المرور الثاني (Pass 2) في المجمع؟", "options": ["تهيئة عداد المواقع LOCCTR بقيمة توجيه START.", "إدخال أسماء المتغيرات والملصقات الجديدة في جدول SYMTAB.", "البحث عن رموز العمليات في OPTAB والبحث عن المعاملات في SYMTAB لتوليد شفرة الكائن وتشكيل سجلات برنامج الكائن.", "اكتشاف ما إذا كان هناك اسم رمزي مُعرّف مرتين في البرنامج."], "correct_answer": 2, "explanation_ar": "في المرور الثاني (Pass 2)، تكون جميع عناوين الرموز قد استقرت في SYMTAB. يقوم Pass 2 بالبحث عن رموز التعليمات في OPTAB وعناوين المعاملات في SYMTAB، وحساب بتات العنونة (n, i, x, b, p, e) والإزاحات، وتوليد شفرة الكائن الثنائية وكتابة سجلات H, T, M, E وطباعة كشف التجميع.", "source_book": "Beck 3rd Ed, p. 50-55", "source_lecture": "Assembler Design.pdf (Slide 12)", "source_exam": "Fall 2024 Gr_A Q1", "skill": "تحديد وظائف المرور الثاني Pass 2 بدقة"}, "Q34": {"id": "Q34", "unit": 2, "unit_name_ar": "الوحدة 2: لغة التجميع وتصميم المجمع", "topic": "Operation Table (OPTAB) Structure", "type": "mcq", "difficulty": "متوسط", "question_ar": "لماذا يتم تنظيم جدول رموز العمليات (OPTAB) في المجمع بوصفه جدول تجزئة ثابت (Static Hash Table)؟", "options": ["لأن المبرمج يقوم بإضافة تعليمات جديدة إلى لغة التجميع أثناء كتابة البرنامج.", "لأن طاقم تعليمات المعالج ورموز العمليات وصيغها محددة سلفاً وثابتة في المعمارية، مما يتيح بحثاً فائق السرعة بزمن O(1).", "لأن جدول العمليات يجب مسحه وإعادة بنائه بين المرورين الأول والثاني.", "لأنه يحتوي على عناوين المتغيرات التي تتغير في كل تنفيذ."], "correct_answer": 1, "explanation_ar": "جدول OPTAB هو جدول ثابت (Static) لأن طاقم تعليمات الآلة (Instruction Set) لا يتغير أثناء عملية التجميع؛ فهو يحتوي على المسميات (Mnemonics) وأطوال الصيغ ورموز العمليات المحددة عتادياً. وبما أن المجمع يستشيره لكل سطر برمجي، فإن تنظيمه كجدول تجزئة يحقق سرعة بحث قصوى O(1).", "source_book": "Beck 3rd Ed, p. 47", "source_lecture": "Assembler Design-1.pdf (Slide 12)", "source_exam": "Fall 2024 Gr_B", "skill": "فهم البنية الهيكلية لجدول العمليات OPTAB"}, "Q35": {"id": "Q35", "unit": 2, "unit_name_ar": "الوحدة 2: لغة التجميع وتصميم المجمع", "topic": "Symbol Table (SYMTAB) Handling", "type": "mcq", "difficulty": "متوسط", "question_ar": "ماذا يحدث أثناء المرور الأول (Pass 1) إذا حاول المجمع إدخال ملصق رمزي (Label) موجود بالفعل مسبقاً في جدول الرموز (SYMTAB)؟", "options": ["يقوم باستبدال العنوان القديم بالعنوان الجديد بصمت دون تنبيه.", "يقوم بإطلاق رسالة خطأ تدل على تكرار تعريف الرمز (Duplicate Symbol Error) ويضع علامة خطأ على السطر.", "يقوم بإنشاء جدول رموز ثانٍ لحفظ النسخة الأخرى.", "يقوم بدمج العنوانين معاً لتوليد مصفوفة."], "correct_answer": 1, "explanation_ar": "أحد الأدوار الجوهرية للمرور الأول هو التأكد من أن كل ملصق رمزي يتم تعريفه مرة واحدة فقط داخل نفس نطاق التحكم. فإذا وُجد الرمز مسبقاً في SYMTAB أثناء البحث قبل الإدراج، يُسجل المجمع خطأ (Duplicate Symbol Definition).", "source_book": "Beck 3rd Ed, p. 48", "source_lecture": "Assembler Design-1.pdf (Slide 13)", "source_exam": "Fall 2024 Gr_B Q2", "skill": "فهم آلية عمل جدول الرموز واكتشاف الرموز المكررة"}, "Q36": {"id": "Q36", "unit": 2, "unit_name_ar": "الوحدة 2: لغة التجميع وتصميم المجمع", "topic": "Program Length Calculation", "type": "calc", "difficulty": "سهل", "question_ar": "بدأ برنامج تجميع بتوجيه: PROG START 1000، وانتهى بتوجيه: END FIRST. إذا كانت قيمة عداد المواقع (LOCCTR) عند الوصول لنهاية البرنامج هي 205Ah بالسداسي عشر، فما هو الطول الإجمالي للبرنامج (Program Length) بالسداسي عشر؟", "accepted_answers": ["105A", "105a", "0x105A", "0x105a"], "explanation_ar": "يتم حساب طول البرنامج في نهاية المرور الأول بالمعادلة: Program Length = Final LOCCTR - Starting Address = 205Ah - 1000h = 105Ah.", "source_book": "Beck 3rd Ed, p. 49", "source_lecture": "Assembler Design.pdf (Slide 13)", "source_exam": "CS431MidTerm Spring 2025 answers", "skill": "حساب طول البرنامج بطرح العنوان الابتدائي من القيمة النهائية لـ LOCCTR"}, "Q37": {"id": "Q37", "unit": 2, "unit_name_ar": "الوحدة 2: لغة التجميع وتصميم المجمع", "topic": "BASE Directive Purpose", "type": "mcq", "difficulty": "متوسط", "question_ar": "لماذا يلتزم المبرمج بكتابة التوجيه BASE LENGTH إلى جانب تعليمة التحميل الفعلية LDB #LENGTH ؟", "options": ["لأن تعليمة LDB لا تستطيع تحميل القيمة بمفردها ويجب على BASE استدعاء نظام التشغيل.", "لأن تعليمة LDB تقوم بتحميل القيمة في المسجل B أثناء التنفيذ فقط، بينما التوجيه BASE هو إشعار للمجمع أثناء التجميع بأن المسجل B يحتوي على هذا العنوان ليتمكن من استخدامه في حساب العنونة النسبية للأساس.", "لأن التوجيه BASE يقوم بتوليد شفرة كائن إضافية من الصيغة 4 لحفظ العنوان.", "لأن توجيه BASE يقوم بحجز موقع في الذاكرة لتخزين المسجل B."], "correct_answer": 1, "explanation_ar": "التوجيه BASE هو توجيه مجمع (Directive) لا يولد أي شفرة كائن في زمن التشغيل. تعليمة LDB #LENGTH تقوم بتحميل العنوان فعلياً في المسجل عتادياً عند تشغيل البرنامج، ولكن المجمع أثناء التجميع في Pass 2 لا يعلم ما بداخل المسجلات ما لم يخبره المبرمج بتوجيه BASE بأن المسجل B يحمل عنوان LENGTH، حتى يتمكن المجمع من حساب الإزاحة النسبية لمسجل الأساس: disp = TA - B.", "source_book": "Beck 3rd Ed, p. 68-70", "source_lecture": "Assembler Design.pdf (Slide 22)", "source_exam": "Fall 2024 Gr_A Q2", "skill": "فهم وظيفة التوجيه BASE وعلاقته بالعنونة النسبية لمسجل الأساس"}, "Q38": {"id": "Q38", "unit": 2, "unit_name_ar": "الوحدة 2: لغة التجميع وتصميم المجمع", "topic": "Literals vs Immediate Operands", "type": "mcq", "difficulty": "متوسط", "question_ar": "ما هو الفارق بين المعامل الفوري المسبوق بـ '#' (مثل #3) والثابت الصريح (Literal) المسبوق بـ '=' (مثل =C'EOF')؟", "options": ["المعامل الفوري يُدمج مباشرة كقيمة داخل حقل التعليمة دون تخصيص مساحة في الذاكرة، بينما الثابت الصريح يقوم المجمع بتخصيص موقع ذاكرة له في مجمع الثوابت وتوضع الإشارة إلى عنوانه في التعليمة.", "الثابت الصريح يُدمج داخل حقل التعليمة، بينما المعامل الفوري يحجز مكاناً في مجمع الثوابت.", "كلاهما متطابقان تماماً ويتم التعامل معهما بنفس الشفرة الثنائية.", "الثابت الصريح لا يقبل إلا قيماً رقمية، والمعامل الفوري يقبل محارف فقط."], "correct_answer": 0, "explanation_ar": "في المعامل الفوري (Immediate #3)، القيمة العددية 3 مدمجة داخل حقل الإزاحة أو العنوان في التعليمة نفسها. أما في الثابت الصريح (Literal =C'EOF')، فإن المجمع ينشئ جدول الثوابت (LITTAB) ويحجز للثابت بايتات فعلية في الذاكرة (Literal Pool)، وتترجم التعليمة لتشير إلى عنوان ذلك الموقع في الذاكرة.", "source_book": "Beck 3rd Ed, p. 77-80", "source_lecture": "Assembler Design-1.pdf (Slide 27)", "source_exam": "Fall 2024 Gr_A", "skill": "المقارنة بين المعاملات الفورية والثوابت الصريحة (Literals)"}, "Q39": {"id": "Q39", "unit": 2, "unit_name_ar": "الوحدة 2: لغة التجميع وتصميم المجمع", "topic": "LTORG Directive and Literal Placement", "type": "mcq", "difficulty": "متوسط", "question_ar": "إذا لم يكتب المبرمج التوجيه LTORG في أي موضع داخل كود التجميع، فأين سيقوم المجمع بوضع مجمع الثوابت الصريحة (Literal Pool) بشكل افتراضي؟", "options": ["في بداية البرنامج مباشرة قبل أول تعليمة.", "في نهاية البرنامج مباشرة قبل أو مع توجيه END.", "يتم إهمال الثوابت الصريحة وإلغاؤها تماماً من شفرة الكائن.", "يتم حجز مساحة لها في سجل الرأس Header Record."], "correct_answer": 1, "explanation_ar": "التوجيه LTORG يجبر المجمع على إنشاء مجمع الثوابت في الموضع الحالي. ولكن إذا لم يرد أي توجيه LTORG في البرنامج، فإن السلوك الافتراضي للمجمع هو تجميع وحجز مواقع جميع الثوابت الصريحة غير المخصصة في نهاية البرنامج مباشرة عند مصادفة توجيه END.", "source_book": "Beck 3rd Ed, p. 78", "source_lecture": "Assembler Design-1.pdf (Slide 28)", "source_exam": "cs431 Final Fall 2024 Gr_B", "skill": "فهم آلية توجيه LTORG وتخصيص مواقع الثوابت الصريحة"}, "Q40": {"id": "Q40", "unit": 2, "unit_name_ar": "الوحدة 2: لغة التجميع وتصميم المجمع", "topic": "EQU Directive Characterization", "type": "mcq", "difficulty": "متوسط", "question_ar": "ما هو نوع الرمز وقيمته الناتجة عن التوجيه: MAXLEN EQU 4096 ، وهل يترتب عليه حجز أي ذاكرة في برنامج الكائن؟", "options": ["رمز نسبي، ولا يحجز أي ذاكرة.", "رمز مطلق (Absolute Symbol) بقيمة 4096 (أو 1000h)، ولا يحجز أي مساحة في الذاكرة.", "رمز مطلق، ويحجز كلمة كاملة (3 بايت) في الذاكرة.", "رمز إعادة تمركز ديناميكي يُسجل في سجل M."], "correct_answer": 1, "explanation_ar": "التوجيه EQU يربط اسماً رمزياً بقيمة ثابتة أو تعبير، وهنا MAXLEN يأخذ القيمة المطلقة 4096 (1000h). هذا التوجيه لا يحجز أي بايت في الذاكرة ولا يزيد LOCCTR؛ وظيفته فقط إدخال الرمز في SYMTAB بقيمته المحددة كرمز مطلق لاستخدامه في أسطر الكود اللاحقة لتحسين المقروءية.", "source_book": "Beck 3rd Ed, p. 83-85", "source_lecture": "Assembler Design.pdf (Slide 24)", "source_exam": "Fall 2024 Gr_A", "skill": "فهم توجيه EQU والرموز المطلقة"}, "Q41": {"id": "Q41", "unit": 2, "unit_name_ar": "الوحدة 2: لغة التجميع وتصميم المجمع", "topic": "Expressions: Relative vs Absolute", "type": "mcq", "difficulty": "متقدم", "question_ar": "إذا كان BUFFER و BUFEND ملصقين رمزيين يمثلان عناوين ذاكرة قابلة لإعادة التمركز (Relocatable)، فأي من التعبيرات التالية يُعتبر تعبيراً قانونياً وينتج عنه قيمة مطلقة (Absolute Expression)؟", "options": ["BUFFER + 100", "BUFEND - BUFFER", "BUFEND + BUFFER", "100 - BUFFER"], "correct_answer": 1, "explanation_ar": "وفق قواعد المجمع: طرح عنوانين نسبيين ينتميان لنفس قسم التحكم (Relative - Relative) يلغي إزاحة إعادة التمركز وينتج قيمة مطلقة تمثل المسافة بينهما (مثل طول المخزن BUFEND - BUFFER). أما جمع عنوانين نسبيين (Relative + Relative) أو طرح عنوان نسبي من ثابت (Constant - Relative) فهو غير قانوني ومرفوض في التجميع.", "source_book": "Beck 3rd Ed, p. 86-88", "source_lecture": "Assembler Design.pdf (Slide 26)", "source_exam": "Fall 2024 Gr_B Q2", "skill": "تطبيق قواعد التعبيرات الحسابية المطلقة والنسبية"}, "Q42": {"id": "Q42", "unit": 2, "unit_name_ar": "الوحدة 2: لغة التجميع وتصميم المجمع", "topic": "LOCCTR Tracing with Format 4", "type": "calc", "difficulty": "متوسط", "question_ar": "تتبع قيمة عداد المواقع (LOCCTR) بالسداسي عشر للتعليمات التالية:\n1000  FIRST  STL    RETADR     (Format 3)\n1003  CLOOP  JSUB   RDREC      (Format 3)\n1006         LDA    LENGTH     (Format 3)\n1009         COMP   #0         (Format 3)\n100C         JEQ    ENDFIL     (Format 3)\n100F         +JSUB  WRREC      (Format 4)\nما هي قيمة عداد المواقع (LOCCTR) التي سيتم تعيينها للتعليمة التي تلي تعليمة +JSUB WRREC مباشرة بالسداسي عشر؟", "accepted_answers": ["1013", "0x1013"], "explanation_ar": "التعليمة +JSUB تبدأ عند العنوان 100Fh، وبما أنها مسبوقة بعلامة '+' فهي من الصيغة الرابعة (Format 4) ويبلغ طولها 4 بايت. وبالتالي فإن العنوان التالي هو: 100Fh + 4 = 1013h بالسداسي عشر (حيث Fh + 1 = 10h, + 3 = 13h).", "source_book": "Beck 3rd Ed, p. 51", "source_lecture": "Assembler Design.pdf (Slide 15)", "source_exam": "CS431MidTerm_241204", "skill": "تتبع عداد المواقع مع التعليمات الموسعة Format 4"}, "Q43": {"id": "Q43", "unit": 2, "unit_name_ar": "الوحدة 2: لغة التجميع وتصميم المجمع", "topic": "LOCCTR Tracing with Data Directives", "type": "calc", "difficulty": "متوسط", "question_ar": "إذا كان لدينا المقطع التالي في برنامج التجميع:\n2000  ALPHA  RESW   3\n....  BETA   RESB   10\n....  GAMMA  WORD   5\nما هو العنوان السداسي عشر الذي سيتم تعيينه للملصق الرمزي GAMMA في جدول الرموز؟", "accepted_answers": ["2013", "0x2013"], "explanation_ar": "يبدأ ALPHA عند 2000h، وبما أن RESW 3 تحجز 3 كلمات = 9 بايت، فإن العنوان التالي (عنوان BETA) هو 2000h + 9 = 2009h. التوجيه BETA RESB 10 يحجز 10 بايت عشرياً = 0Ah بايت بالسداسي عشر. إذن عنوان GAMMA التالي هو: 2009h + 0Ah = 2013h.", "source_book": "Beck 3rd Ed, p. 49", "source_lecture": "Assembler Design.pdf (Slide 14)", "source_exam": "cs431MidTerm fall24 ANS", "skill": "حساب العناوين وتتبع LOCCTR مع توجيهات حجز البيانات"}, "Q44": {"id": "Q44", "unit": 2, "unit_name_ar": "الوحدة 2: لغة التجميع وتصميم المجمع", "topic": "SYMTAB Construction in Pass 1", "type": "tf", "difficulty": "سهل", "question_ar": "في المجمع القياسي ثنائي المرور (Two-Pass Assembler)، يكتمل بناء جدول الرموز (SYMTAB) وتحديد عناوين جميع الملصقات بصورة نهائية أثناء المرور الأول (Pass 1)، مما يمكن المرور الثاني من حل جميع المراجع الأمامية.", "options": ["صح", "خطأ"], "correct_answer": 0, "explanation_ar": "العبارة صحيحة تماماً. وظيفة Pass 1 الجوهرية هي قراءة كل الملصقات وحساب عناوينها بواسطة LOCCTR وتخزينها في SYMTAB، بحيث عندما يبدأ Pass 2 توليد شفرة الكائن، يجد كل عنوان رمزي معرفاً ومحسوباً بالفعل.", "source_book": "Beck 3rd Ed, p. 46", "source_lecture": "Assembler Design.pdf (Slide 11)", "source_exam": "Fall 2024 Gr_B", "skill": "فهم دور Pass 1 في حل المراجع الأمامية"}, "Q45": {"id": "Q45", "unit": 2, "unit_name_ar": "الوحدة 2: لغة التجميع وتصميم المجمع", "topic": "Instruction Length Determination in Pass 1", "type": "tf", "difficulty": "متوسط", "question_ar": "خلال المرور الأول (Pass 1)، يحتاج المجمع إلى توليد شفرة الكائن الثنائية الكاملة لكل تعليمة حتى يتمكن من تحديد طولها وزيادة عداد المواقع LOCCTR بدقة.", "options": ["صح", "خطأ"], "correct_answer": 1, "explanation_ar": "العبارة خطأ. المرور الأول لا يولد أي شفرة كائن (No object code is generated in Pass 1). هو فقط يبحث عن اسم العملية في OPTAB لمعرفة صيغتها (Format 1: 1 بايت، Format 2: 2 بايت، Format 3: 3 بايت) ويفحص وجود علامة '+' لمعرفة ما إذا كانت Format 4 (4 بايت)، وبذلك يزيد LOCCTR دون حاجة لتوليد الشفرة.", "source_book": "Beck 3rd Ed, p. 47", "source_lecture": "Assembler Design.pdf (Slide 12)", "source_exam": "Fall 2019 Midterm", "skill": "فهم كيفية تحديد طول التعليمات في Pass 1 دون توليد شفرة"}, "Q46": {"id": "Q46", "unit": 2, "unit_name_ar": "الوحدة 2: لغة التجميع وتصميم المجمع", "topic": "Duplicate Symbol Error", "type": "error", "difficulty": "متوسط", "question_ar": "فحص مجمع برنامج تجميع يحتوي على السطور التالية:\n....  CLOOP  LDA  ALPHA\n....         ADD  BETA\n....  CLOOP  STA  GAMMA\nما هو نوع الخطأ الذي سيصدره المجمع في المرور الأول (Pass 1) عند معالجة السطر الثالث؟", "options": ["خطأ عدم تطابق نوع البيانات (Type Mismatch).", "خطأ رمز مكرر (Duplicate Symbol Error) لتعريف CLOOP مرتين في حقل الملصقات.", "خطأ مرجع أمامي غير محلول (Undefined Forward Reference).", "خطأ تجاوز سعة الذاكرة لعداد المواقع (LOCCTR Overflow)."], "correct_answer": 1, "explanation_ar": "الرمز CLOOP ظهر مرتين في حقل العنوان/الملصق (Label Field). عندما يقرأ Pass 1 السطر الثالث، يبحث في SYMTAB ليجد أن CLOOP مسجل بالفعل بعنوان سابق، فيقوم فوراً بإصدار خطأ 'Duplicate Symbol Definition'.", "source_book": "Beck 3rd Ed, p. 48", "source_lecture": "Assembler Design.pdf (Slide 13)", "source_exam": "Fall 2019 MidTerm", "skill": "تشخيص خطأ تكرار تعريف الرموز في لغة التجميع"}, "Q47": {"id": "Q47", "unit": 2, "unit_name_ar": "الوحدة 2: لغة التجميع وتصميم المجمع", "topic": "Relocation in Assembly Instructions", "type": "mcq", "difficulty": "متقدم", "question_ar": "لماذا تتطلب تعليمة مثل: +JSUB RDREC (صيغة Format 4 ذات عنوان مباشر لملصق رمزي) إجراء تعديل لإعادة التمركز (Relocation) عند التحميل، بينما تعليمة مثل: LDA #100 (صيغة Format 3 فورية) لا تحتاج لأي تعديل؟", "options": ["لأن Format 4 أطول في الذاكرة فقط.", "لأن RDREC هو عنوان ذاكرة يختلف موقعه الفعلي بحسب المكان الذي يقرر نظام التشغيل تحميل البرنامج فيه، بينما #100 هو ثابت عددي مجرد لا يعتمد على موضع البرنامج في الذاكرة.", "لأن تعليمة JSUB تستخدم المسجل L، بينما LDA تستخدم المسجل A.", "لأن المجمع ينسى قيمة RDREC أثناء المرور الثاني."], "correct_answer": 1, "explanation_ar": "عناوين الذاكرة الرمزية في البرنامج القابل لإعادة التمركز تتغير قيمتها الفعلية بإضافة عنوان بداية تحميل البرنامج في الذاكرة (Load Address)، لذا يجب تعديل حقل العنوان في Format 4 بواسطة سجل M. أما المعاملات الفورية (مثل #100) فهي قيم عددية مطلقة (Constants) لا تتغير بتغير موقع البرنامج.", "source_book": "Beck 3rd Ed, p. 65-67", "source_lecture": "Assembler Design.pdf (Slide 20)", "source_exam": "Fall 2024 Gr_B", "skill": "الربط بين طبيعة المعاملات والحاجة إلى إعادة التمركز"}, "Q48": {"id": "Q48", "unit": 3, "unit_name_ar": "الوحدة 3: بنية وسجلات برنامج الكائن", "topic": "Header Record Layout", "type": "mcq", "difficulty": "سهل", "question_ar": "في سجل الرأس (Header Record - H) لبرنامج الكائن، ماذا تمثل الأعمدة من 2 إلى 7 وما هي شروط تنسيقها؟", "options": ["العنوان الابتدائي للبرنامج بطول 6 خانات سداسي عشر.", "اسم البرنامج بطول 6 محارف، محاذاة لليسار، ويتم إكمال الخانات الفارغة بالمسافات (Blank-padded).", "طول البرنامج الإجمالي بالبايت.", "تاريخ ووقت تجميع البرنامج."], "correct_answer": 1, "explanation_ar": "في سجل الرأس (H)، العمود 1 يحتوي على الحرف 'H'، تتبعه الأعمدة من 2 إلى 7 (6 محارف) المخصصة لاسم البرنامج (Program name)، حيث يُكتب الاسم على اليسار وتُملأ أي خانات متبقية بمسافات فارغة (Spaces) حتى تكتمل 6 خانات تماماً.", "source_book": "Beck 3rd Ed, p. 55-56", "source_lecture": "Assembler Design.pdf (Slide 15)", "source_exam": "Fall 2024 Gr_A Q2", "skill": "معرفة حقول وتنسيق سجل الرأس Header Record"}, "Q49": {"id": "Q49", "unit": 3, "unit_name_ar": "الوحدة 3: بنية وسجلات برنامج الكائن", "topic": "Header Record Construction", "type": "calc", "difficulty": "سهل", "question_ar": "برنامج تجميع باسم COPY يبدأ عند العنوان 001000h وطوله الإجمالي 00107Ah. ما هي الصيغة النصية الدقيقة لسجل الرأس (Header Record) كاملاً؟", "accepted_answers": ["HCOPY  00100000107A", "HCOPY  00100000107a"], "explanation_ar": "تركيب سجل الرأس: الحرف 'H' (العمود 1) + اسم البرنامج 'COPY  ' (6 خانات مع مسافتين) + عنوان البداية '001000' (6 خانات) + طول البرنامج '00107A' (6 خانات). الناتج المكتمل هو: HCOPY  00100000107A.", "source_book": "Beck 3rd Ed, p. 56", "source_lecture": "Assembler Design.pdf (Slide 15)", "source_exam": "Fall 2024 Gr_B Q2", "skill": "بناء سجل الرأس بطريقة صحيحة ودقيقة"}, "Q50": {"id": "Q50", "unit": 3, "unit_name_ar": "الوحدة 3: بنية وسجلات برنامج الكائن", "topic": "Text Record Maximum Capacity", "type": "mcq", "difficulty": "سهل", "question_ar": "ما هو الحد الأقصى المسموح به لعدد بايتات شفرة الكائن التي يمكن تضمينها داخل سجل نص واحد (Single Text Record) في برنامج الكائن؟", "options": ["16 بايت (10h) أي 32 خانة سداسي عشر.", "30 بايت (1Eh) أي 60 خانة سداسي عشر.", "64 بايت (40h) أي 128 خانة سداسي عشر.", "لا يوجد حد أقصى ويمكن أن يتسع السجل للبرنامج كاملاً."], "correct_answer": 1, "explanation_ar": "أقصى طول لشفرة الكائن في سجل النص الواحد هو 30 بايت (1Eh بايت)، وبما أن كل بايت يُمثل بخانتين سداسيتي عشر (Hex digits)، فإن حقل الشفرة يتسع لحد أقصى قدره 60 خانة سداسي عشر (الأعمدة من 10 إلى 69).", "source_book": "Beck 3rd Ed, p. 56", "source_lecture": "Assembler Design.pdf (Slide 16)", "source_exam": "Spring 2025 Midterm", "skill": "معرفة السعة القصوى لسجل النص Text Record"}, "Q51": {"id": "Q51", "unit": 3, "unit_name_ar": "الوحدة 3: بنية وسجلات برنامج الكائن", "topic": "Text Record Length Calculation", "type": "calc", "difficulty": "متوسط", "question_ar": "يحتوي سجل نص على 4 تعليمات من الصيغة الثالثة (Format 3، طول كل منها 3 بايت). كم يبلغ إجمالي عدد البايتات، وما هي القيمة السداسية عشر المكونة من خانتين التي يجب كتابتها في حقلي الطول (الأعمدة 8-9)؟", "accepted_answers": ["0C", "0c", "0x0C", "0x0c"], "explanation_ar": "إجمالي البايتات = 4 تعليمات × 3 بايت = 12 بايت عشرياً. بالتحويل للسداسي عشر: 12 = 0Ch. وبما أن حقل الطول في سجل النص يتكون من خانتين سداسيتي عشر، فإن القيمة المسجلة هي 0C.", "source_book": "Beck 3rd Ed, p. 56", "source_lecture": "Assembler Design.pdf (Slide 16)", "source_exam": "Audited Report Sec 2.3", "skill": "حساب حقل طول سجل النص بالسداسي عشر بدقة"}, "Q52": {"id": "Q52", "unit": 3, "unit_name_ar": "الوحدة 3: بنية وسجلات برنامج الكائن", "topic": "Text Record Interruption by RESW", "type": "mcq", "difficulty": "متوسط", "question_ar": "ما هو الإجراء الذي يقوم به المجمع بالنسبة لسجلات النص عندما يصادف التوجيه: BUFFER RESW 100 ؟", "options": ["يكتب 300 بايت من الأصفار داخل سجل النص الحالي.", "يقوم بإنهاء وإغلاق سجل النص الحالي، ويبدأ سجل نص جديد عند العنوان التالي بعد المساحة المحجوزة.", "يقوم بحذف سجل النص السابق واستبداله بسجل تعديل M.", "يوقف عملية التجميع ويطلب إدخال قيم للمتغير BUFFER."], "correct_answer": 1, "explanation_ar": "توجيهات حجز الذاكرة غير المهيأة (RESW / RESB) لا تضع قيماً في الذاكرة أثناء التجميع. لذلك ينهي المجمع سجل النص الحالي فوراً، وعند أول تعليمة أو ثابت تالٍ، يفتح سجل نص جديد يبدأ من عنوان الذاكرة الواقع بعد الفجوة المحجوزة مباشرة.", "source_book": "Beck 3rd Ed, p. 57", "source_lecture": "Assembler Design.pdf (Slide 16)", "source_exam": "Fall 2024 Gr_A Q2", "skill": "فهم قاعدة فصل سجلات النص عند الفجوات المحجوزة"}, "Q53": {"id": "Q53", "unit": 3, "unit_name_ar": "الوحدة 3: بنية وسجلات برنامج الكائن", "topic": "Modification Record Purpose", "type": "mcq", "difficulty": "سهل", "question_ar": "ما هي الوظيفة الجوهرية لسجل التعديل (Modification Record - M) في برنامج الكائن لمعمارية SIC/XE؟", "options": ["تعديل رموز العمليات الخاطئة في كشف التجميع.", "إعلام اللودر (Loader) بالمواقع الدقيقة داخل البرنامج التي تحتوي على عناوين ذاكرة مطلقة تحتاج إلى إضافة عنوان بداية تحميل البرنامج إليها (إعادة التمركز).", "إعادة ترتيب سجلات النص ترتيباً تصاعدياً أثناء القراءة.", "تعديل حجم الذاكرة المتاحة لنظام التشغيل."], "correct_answer": 1, "explanation_ar": "وظيفة سجل M هي إرشاد برنامج التحميل (Loader) إلى مواضع العناوين التي تحتاج إلى إعادة تمركز (Relocation). فعند تحميل البرنامج عند عنوان مغاير لعنوان التجميع، يقرأ اللودر سجلات M ويقوم بإضافة عنوان التحميل الفعلي (Load Address) إلى تلك الحقول المحددة.", "source_book": "Beck 3rd Ed, p. 66-67", "source_lecture": "Assembler Design.pdf (Slide 20)", "source_exam": "Fall 2019 Final Q2", "skill": "فهم وظيفة سجل التعديل M في إعادة التمركز"}, "Q54": {"id": "Q54", "unit": 3, "unit_name_ar": "الوحدة 3: بنية وسجلات برنامج الكائن", "topic": "Modification Record Location and Half-Bytes", "type": "calc", "difficulty": "متقدم", "question_ar": "تعليمة Format 4 موسعة: +JSUB RDREC تبدأ عند العنوان النسبي 000006h في برنامج الكائن. ما هي الصيغة النصية الدقيقة المكونة من 9 خانات لسجل التعديل (M-Record) الخاص بهذه التعليمة لإعادة تمركزها في برنامج وحيد؟", "accepted_answers": ["M00000705", "m00000705"], "explanation_ar": "التعليمة تتكون من 4 بايت: 000006 (Opcode و n,i)، 000007 (بتات x,b,p,e وأول 4 بتات من العنوان)، 000008 (8 بت من العنوان)، 000009 (8 بت من العنوان). حقل العنوان المطلوب تعديله طوله 20 بت = 5 أنصاف بايت (Half-bytes)، ويبدأ عند نصف البايت الثاني من البايت 000007h. لذا فإن عنوان البداية هو 000007h والطول بأنصاف البايتات هو 05. إذن السجل هو: M00000705.", "source_book": "Beck 3rd Ed, p. 66", "source_lecture": "Assembler Design.pdf (Slide 21)", "source_exam": "Fall 2024 Gr_A Q2 & Audit Sec 2.1", "skill": "حساب بداية وطول حقل العنوان في سجل التعديل M بالسداسي عشر"}, "Q55": {"id": "Q55", "unit": 3, "unit_name_ar": "الوحدة 3: بنية وسجلات برنامج الكائن", "topic": "Reason for 05 Half-Bytes in M-Record", "type": "mcq", "difficulty": "متوسط", "question_ar": "لماذا يتم تحديد طول الحقل المراد تعديله في سجل M الخاص بتعليمات Format 4 بالقيمة '05' وليس '06' أو '04'؟", "options": ["لأن التعليمة بأكملها طولها 5 بايت.", "لأن حقل العنوان في تعليمة Format 4 يتكون من 20 بت، وكل نصف بايت (Nibble) يساوي 4 بت، وبالتالي: 20 ÷ 4 = 5 أنصاف بايت.", "لأن المجمع يحتاج 5 دورات ساعة لتعديل السجل.", "لأن سجل M نفسه يحتوي على 5 حقول نصية."], "correct_answer": 1, "explanation_ar": "في الصيغة الرابعة (Format 4)، يتكون العنوان من 20 بت. وحيث أن وحدة قياس طول التعديل في سجل M هي نصف البايت (Half-Byte / Nibble = 4 bits)، فإن 20 بت تعادل تماماً 5 أنصاف بايت (05h). البايتات الـ 12 الأولى في التعليمة محجوزة لرمز العملية وبتات التحكم ولا تُعدل.", "source_book": "Beck 3rd Ed, p. 66-67", "source_lecture": "Assembler Design.pdf (Slide 21)", "source_exam": "Spring 2025 Midterm Q1.d", "skill": "تعليل سبب استخدام 05 نصف بايت في سجل M لتعليمات Format 4"}, "Q56": {"id": "Q56", "unit": 3, "unit_name_ar": "الوحدة 3: بنية وسجلات برنامج الكائن", "topic": "Relocation Immunity of PC-Relative", "type": "mcq", "difficulty": "متوسط", "question_ar": "لماذا لا تحتاج تعليمات العنونة النسبية لعداد البرنامج (PC-Relative) بصيغة Format 3 إلى أي سجل تعديل (M-Record) في برنامج الكائن؟", "options": ["لأنها تعليمات قصيرة الحجم لا ينتبه لها اللودر.", "لأنها تعتمد على إزاحة نسبية (Displacement) بين موضع التعليمة والهدف، وعند إعادة تمركز البرنامج، يتغير موضع التعليمة وموضع الهدف بنفس المقدار تماماً، فتبقى الإزاحة ثابتة ولا تتأثر.", "لأن مسجل PC يقوم دائماً بالوصول إلى الذاكرة دون وسيط.", "لأن تعليمات Format 3 لا يمكن استخدامها إلا مع العناوين الثابتة."], "correct_answer": 1, "explanation_ar": "في العنونة النسبية، التعليمة تخزن الإزاحة: disp = Target - (PC). فعند تحميل البرنامج عند أي عنوان جديد في الذاكرة، فإن عنوان الهدف وعنوان التعليمة (قيمة PC) يزدادان معاً بنفس المقدار (Load Address)، وبالتالي يظل الفرق بينهما ثابتاً تماماً دون أي تغيير، فلا حاجة لإعادة التمركز.", "source_book": "Beck 3rd Ed, p. 67", "source_lecture": "Assembler Design.pdf (Slide 20)", "source_exam": "Fall 2024 Gr_B Q2", "skill": "فهم مناعة العنونة النسبية ضد تأثيرات إعادة التمركز"}, "Q57": {"id": "Q57", "unit": 3, "unit_name_ar": "الوحدة 3: بنية وسجلات برنامج الكائن", "topic": "End Record Layout", "type": "mcq", "difficulty": "سهل", "question_ar": "في سجل النهاية (End Record - E) لبرنامج الكائن، ماذا يمثل حقل العنوان الموجود في الأعمدة من 2 إلى 7؟", "options": ["عنوان نهاية الذاكرة المتاحة للبرنامج.", "عنوان أول تعليمة قابلة للتنفيذ في البرنامج لبدء التشغيل عندها (Specified in END directive).", "طول سجلات النص مجتمعة.", "عنوان جدول الرموز SYMTAB."], "correct_answer": 1, "explanation_ar": "سجل النهاية E يبدأ بالحرف 'E'، والأعمدة 2-7 تحتوي على عنوان أول تعليمة يبدأ عندها تنفيذ البرنامج (Execution start address)، وهو العنوان المحدد في معامل التوجيه END (مثل END FIRST حيث يوضع عنوان FIRST).", "source_book": "Beck 3rd Ed, p. 56", "source_lecture": "Assembler Design.pdf (Slide 16)", "source_exam": "Fall 2019 Final", "skill": "معرفة وظيفة ومحتوى حقل العنوان في سجل النهاية"}, "Q58": {"id": "Q58", "unit": 3, "unit_name_ar": "الوحدة 3: بنية وسجلات برنامج الكائن", "topic": "End Record Construction", "type": "calc", "difficulty": "سهل", "question_ar": "برنامج تجميع حُددت فيه نقطة انطلاق التنفيذ عند العنوان 001000h. ما هي الصيغة النصية المكتملة لسجل النهاية (End Record)؟", "accepted_answers": ["E001000", "e001000"], "explanation_ar": "سجل النهاية يتكون من الحرف 'E' في العمود 1، متبوعاً بعنوان التنفيذ المكون من 6 خانات سداسي عشر (001000). الناتج هو: E001000.", "source_book": "Beck 3rd Ed, p. 56", "source_lecture": "Assembler Design.pdf (Slide 16)", "source_exam": "CS431 Final Fall 2024 Gr_A", "skill": "كتابة سجل النهاية بصيغة صحيحة"}, "Q59": {"id": "Q59", "unit": 3, "unit_name_ar": "الوحدة 3: بنية وسجلات برنامج الكائن", "topic": "Define Record (D) Structure", "type": "mcq", "difficulty": "متوسط", "question_ar": "في البرامج متعددة أقسام التحكم (Control Sections)، ما هو الدور الأساسي لسجل التعريف (Define Record - D)؟", "options": ["تعريف المتغيرات المحلية المحجوزة بتوجيه RESB فقط.", "تسمية الرموز الخارجية المعرفة داخل هذا القسم والتي يمكن للأقسام والبرامج الأخرى الرجوع إليها واستخدامها (Exported Symbols)، مع عناوينها النسبية.", "تعريف أسماء ملفات المكتبة الخارجية التي يحتاجها البرنامج.", "تحديد نوع المعالج وعتاد النظام."], "correct_answer": 1, "explanation_ar": "سجل Define (D) يسرد الأسماء الرمزية المعرفة داخل قسم التحكم الحالي والمصرح بتصديرها لأقسام أخرى عبر توجيه EXTDEF، ويكتب فيه اسم كل رمز (6 محارف) متبوعاً بعنوانه النسبي داخل هذا القسم (6 خانات سداسي عشر).", "source_book": "Beck 3rd Ed, p. 126-128", "source_lecture": "linkers and loaders.pdf (Slide 15)", "source_exam": "Fall 2024 Gr_A Q4", "skill": "فهم بنية ودور سجل التعريف D في البرامج متعددة الأقسام"}, "Q60": {"id": "Q60", "unit": 3, "unit_name_ar": "الوحدة 3: بنية وسجلات برنامج الكائن", "topic": "Refer Record (R) Structure", "type": "mcq", "difficulty": "متوسط", "question_ar": "ماذا يسجل المجمع في سجل الرجوع الخارجي (Refer Record - R) في البرامج المجزأة لأقسام تحكم؟", "options": ["أسماء الرموز الخارجية المعرفة في أقسام تحكم أخرى والمستخدمة داخل القسم الحالي (Imported Symbols)، دون ذكر عناوينها.", "عناوين الذاكرة الفيزيائية التي يشغلها نظام التشغيل.", "أرقام السجلات المستخدمة في كل دالة.", "قائمة بجميع الأخطاء التي تم الرجوع إليها في المرور الأول."], "correct_answer": 0, "explanation_ar": "سجل Refer (R) يسرد أسماء الرموز الخارجية التي يستخدمها القسم الحالي ولكنها معرفة في أقسام تحكم أخرى (توجيه EXTREF). يحتوي السجل على الحرف R متبوعاً بأسماء الرموز فقط (6 محارف لكل رمز) دون أي عناوين، لأن المجمع الحالي لا يعلم عناوينها ويترك حلها لمحمل الربط (Linking Loader).", "source_book": "Beck 3rd Ed, p. 127-128", "source_lecture": "linkers and loaders.pdf (Slide 15)", "source_exam": "Fall 2024 Gr_A Q4", "skill": "فهم بنية ودور سجل الرجوع الخارجي R"}, "Q61": {"id": "Q61", "unit": 3, "unit_name_ar": "الوحدة 3: بنية وسجلات برنامج الكائن", "topic": "Define Record Parsing", "type": "calc", "difficulty": "متوسط", "question_ar": "إذا ورد سجل التعريف التالي في ملف الكائن:\nDLISTA 000040ENDA  000054\nما هو العنوان النسبي للرمز ENDA بالسداسي عشر؟", "accepted_answers": ["000054", "54", "0x000054", "0x54"], "explanation_ar": "يتكون سجل D من الحرف D متبوعاً بأزواج (اسم الرمز: 6 محارف + عنوانه: 6 خانات hex). الرمز الأول هو 'LISTA ' وعنوانه '000040'. الرمز الثاني هو 'ENDA  ' وعنوانه '000054'. إذن العنوان النسبي للرمز ENDA هو 000054h.", "source_book": "Beck 3rd Ed, p. 128", "source_lecture": "linkers and loaders.pdf (Slide 16)", "source_exam": "CS431 Final Fall 2024 Gr_B", "skill": "تحليل واستخراج الرموز والعناوين من سجل التعريف D"}, "Q62": {"id": "Q62", "unit": 3, "unit_name_ar": "الوحدة 3: بنية وسجلات برنامج الكائن", "topic": "Modification Record for External Symbol", "type": "calc", "difficulty": "متقدم", "question_ar": "في قسم تحكم يستخدم مرجعاً خارجياً، ظهر تعبير يحتاج إلى إضافة عنوان الرمز الخارجي RDREC عند الموقع النسبي 000028h بطول 5 أنصاف بايت. ما هو سجل التعديل المكتمل الدال على هذه العملية؟", "accepted_answers": ["M00002805+RDREC", "m00002805+rdrec"], "explanation_ar": "صيغة سجل التعديل للمراجع الخارجية في أقسام التحكم هي: الحرف 'M' + موقع البداية المكون من 6 خانات (000028) + الطول بأنصاف البايتات المكون من خانتين (05) + إشارة العملية ('+' للإضافة أو '-' للطرح) + اسم الرمز الخارجي (RDREC). السجل الناتج: M00002805+RDREC.", "source_book": "Beck 3rd Ed, p. 128", "source_lecture": "linkers and loaders.pdf (Slide 16)", "source_exam": "CS431 Final Fall 2019", "skill": "صياغة سجل التعديل الموسع للمراجع الرمزية الخارجية"}, "Q63": {"id": "Q63", "unit": 3, "unit_name_ar": "الوحدة 3: بنية وسجلات برنامج الكائن", "topic": "Text Record Length Field Validation", "type": "error", "difficulty": "متوسط", "question_ar": "فحص مدقق سجل النص التالي في ملف الكائن:\nT00100008141033482039001036\nإذا قمت بعد خانات شفرة الكائن السداسية عشرة، ستجد أنها 18 خانة (أي 9 بايت). ما هو الخطأ الفني في هذا السجل؟", "options": ["عنوان البداية 001000 غير صالح.", "حقل الطول في السجل مكتوب بقيمة 08 (أي 8 بايت)، بينما شفرة الكائن الفعلية الموجودة في السجل طولها 9 بايت (18 خانة hex)، مما يمثل تناقضاً وعدم تطابق في الطول.", "رمز العملية 14 غير معتمد في SIC.", "سجل النص يجب أن يبدأ دائماً بالرقم 0 وليس الحرف T."], "correct_answer": 1, "explanation_ar": "حقل طول شفرة الكائن في سجل النص (الأعمدة 8-9) يجب أن يتطابق بدقة مطلقة مع عدد البايتات الفعلية المكتوبة في السجل. هنا السلسلة 141033482039001036 تحتوي على 18 محرفاً سداسي عشر = 9 بايت (09h)، وكتابة 08h في حقل الطول خطأ فادح يؤدي إلى تجاهل البايت الأخير أثناء التحميل.", "source_book": "Beck 3rd Ed, p. 56", "source_lecture": "Assembler Design.pdf (Slide 16)", "source_exam": "Audited Report Sec 2.3", "skill": "التحقق من تطابق حقل الطول مع محتوى شفرة الكائن في سجل النص"}, "Q64": {"id": "Q64", "unit": 3, "unit_name_ar": "الوحدة 3: بنية وسجلات برنامج الكائن", "topic": "Spotting Discrepancy in T-Record Length", "type": "error", "difficulty": "متوسط", "question_ar": "إذا كان سجل النص مكتوباً بالصورة:\nT0020000B0010004C0000000000\nما هو عدد البايتات الفعلي لشفرة الكائن الموجودة، وما هو العيب في هذا السجل؟", "options": ["الشفرة الفعلية طولها 11 بايت والسجل سليم تماماً.", "الشفرة الفعلية طولها 10 بايت (20 خانة سداسي عشر)، بينما حقل الطول ينص على 0Bh (11 بايت)، مما يعني وجود نقص في بايت واحد في شفرة الكائن.", "الشفرة الفعلية طولها 6 بايت فقط.", "عنوان السجل 002000 يتجاوز سعة الذاكرة."], "correct_answer": 1, "explanation_ar": "سلسلة شفرة الكائن: 001000 (3 بايت) + 4C0000 (3 بايت) + 000000 (3 بايت) + لا يوجد سوى 20 خانة سداسي عشر = 10 بايت = 0Ah بايت. ولكن حقل طول السجل يحتوي على 0Bh (11 بايت). هذا التناقض يعني نقص بايت كامل في البيانات ويشكل خطأ تكاملياً.", "source_book": "Beck 3rd Ed, p. 56", "source_lecture": "Assembler Design.pdf (Slide 16)", "source_exam": "CS431 MedTerm1Fall 2025 ans", "skill": "اكتشاف التناقض بين طول السجل المعلن وشفرة الكائن الفعلية"}, "Q65": {"id": "Q65", "unit": 3, "unit_name_ar": "الوحدة 3: بنية وسجلات برنامج الكائن", "topic": "End Record in Multiple Control Sections", "type": "tf", "difficulty": "متوسط", "question_ar": "في برنامج كائن يحتوي على عدة أقسام تحكم (Control Sections)، يجب على سجل النهاية (E) الخاص بكل قسم تحكم أن يحدد عنوان بدء التنفيذ للبرنامج كاملاً.", "options": ["صح", "خطأ"], "correct_answer": 1, "explanation_ar": "العبارة خطأ. في البرامج متعددة أقسام التحكم، يحدد سجل النهاية (End Record) التابع لقسم التحكم الأول فقط عنوان بداية تنفيذ البرنامج (Execution Address). أما سجلات النهاية لجميع أقسام التحكم التالية فتترك حقل العنوان فارغاً (تكتب فقط 'E' دون عنوان).", "source_book": "Beck 3rd Ed, p. 128", "source_lecture": "linkers and loaders.pdf (Slide 16)", "source_exam": "Fall 2024 Gr_B", "skill": "معرفة قواعد كتابة سجل النهاية في البرامج متعددة الأقسام"}, "Q66": {"id": "Q66", "unit": 3, "unit_name_ar": "الوحدة 3: بنية وسجلات برنامج الكائن", "topic": "Modification Records in Standard SIC", "type": "tf", "difficulty": "سهل", "question_ar": "تعتمد برامج الكائن في حاسوب SIC القياسي على سجلات التعديل (Modification Records - M) كوسيلة أساسية لتعديل العناوين أثناء إعادة التمركز.", "options": ["صح", "خطأ"], "correct_answer": 1, "explanation_ar": "العبارة خطأ. حاسوب SIC القياسي يعتمد على قناع بتات إعادة التمركز (Relocation Bit Mask) المدمج في سجل النص، لأن أغلب تعليماته تحتوي على عناوين مباشرة تتطلب التعديل. أما سجلات التعديل (M-Records) فقد تم ابتكارها واستخدامها في معمارية SIC/XE لأن أغلب تعليماتها نسبية (PC/Base Relative) ولا تحتاج للتعديل إلا التعليمات الموسعة Format 4.", "source_book": "Beck 3rd Ed, p. 120-123", "source_lecture": "linkers and loaders.pdf (Slide 8-11)", "source_exam": "Fall 2024 Gr_A Q4", "skill": "التمييز بين أساليب إعادة التمركز في SIC القياسي و SIC/XE"}, "Q67": {"id": "Q67", "unit": 3, "unit_name_ar": "الوحدة 3: بنية وسجلات برنامج الكائن", "topic": "Text Record Address Continuity after RESW", "type": "calc", "difficulty": "متوسط", "question_ar": "انتهى سجل النص الأول عند العنوان 00101Eh (بحيث كان آخر بايت فيه عند 00101Dh)، وتلاه التوجيه: RESW 20. عند أي عنوان سداسي عشر يجب أن يبدأ سجل النص الثاني؟", "accepted_answers": ["00105A", "105A", "0x00105A", "0x105a"], "explanation_ar": "التوجيه RESW 20 يحجز 20 كلمة = 20 × 3 = 60 بايت عشرياً. بالتحويل للسداسي عشر: 60 = 3Ch بايت. يبدأ الحجز عند نهاية السجل الأول أي عند 00101Eh، فيكون عنوان بداية السجل التالي هو: 00101Eh + 00003Ch = 00105Ah.", "source_book": "Beck 3rd Ed, p. 57", "source_lecture": "Assembler Design.pdf (Slide 16)", "source_exam": "Fall 2024 Gr_A Q2", "skill": "حساب عنوان بداية سجل النص التالي بعد تخطي مساحة محجوزة بـ RESW"}, "Q68": {"id": "Q68", "unit": 3, "unit_name_ar": "الوحدة 3: بنية وسجلات برنامج الكائن", "topic": "End Record Omission Behavior", "type": "mcq", "difficulty": "متوسط", "question_ar": "إذا كُتب سجل النهاية بالشكل البسيط: E (أي دون تحديد أي عنوان في الأعمدة 2-7)، فما هو السلوك التشغيلي الذي يتبعه اللودر عند تشغيل البرنامج؟", "options": ["يرفض اللودر تشغيل البرنامج ويصدر خطأ فادحاً.", "يبدأ اللودر تنفيذ البرنامج افتراضياً من أول بايت في عنوان تحميل البرنامج (Load Address / Program Starting Address).", "يبدأ التنفيذ من نهاية الذاكرة رجوعاً للخلف.", "ينتظر اللودر إدخال العنوان يدوياً من طرف المستخدم عبر لوحة التحكم."], "correct_answer": 1, "explanation_ar": "إذا تُرك حقل عنوان التنفيذ فارغاً في سجل النهاية E، فإن القاعدة القياسية المتبعة في اللودر هي بدء تنفيذ البرنامج من أدنى عنوان حُمّل فيه البرنامج في الذاكرة (بداية أول سجل نص / عنوان التحميل الأساسي للبرنامج).", "source_book": "Beck 3rd Ed, p. 56", "source_lecture": "Assembler Design.pdf (Slide 16)", "source_exam": "Fall 2019 Final", "skill": "معرفة السلوك الافتراضي عند إغفال عنوان التنفيذ في سجل النهاية"}, "Q69": {"id": "Q69", "unit": 4, "unit_name_ar": "الوحدة 4: برامج التحميل والربط", "topic": "The 4 Core Functions of a Loader", "type": "mcq", "difficulty": "سهل", "question_ar": "يتولى اللودر أربع وظائف جوهرية هي: حجز الذاكرة (Allocation)، والربط (Linking)، وإعادة التمركز (Relocation)، والتحميل (Loading). أي من هذه الوظائف هي المسؤولة تحديداً عن حل المراجع المتبادلة والرموز المشتركة بين وحدات البرنامج المستقلة؟", "options": ["وظيفة التحميل (Loading).", "وظيفة الربط (Linking).", "وظيفة حجز الذاكرة (Allocation).", "وظيفة إعادة التمركز (Relocation)."], "correct_answer": 1, "explanation_ar": "وظيفة الربط (Linking) هي المسؤولة عن حل المراجع الخارجية والرموز المشتركة (Cross-references) بين أقسام التحكم أو الوحدات المجمعة بشكل مستقل، بحيث يتم ربط الاستدعاءات في وحدة معينة بالعناوين الفعلية للدوال أو المتغيرات المعرفة في وحدات أخرى.", "source_book": "Beck 3rd Ed, p. 118", "source_lecture": "linkers and loadoers.pdf (Slide 3)", "source_exam": "Fall 2024 Gr_A Q4", "skill": "التمييز الدقيق بين وظائف اللودر الأربع"}, "Q70": {"id": "Q70", "unit": 4, "unit_name_ar": "الوحدة 4: برامج التحميل والربط", "topic": "Absolute Loader Functions", "type": "mcq", "difficulty": "سهل", "question_ar": "أي من الوظائف الأساسية الأربع يقوم بها المحمل المطلق (Absolute Loader)؟", "options": ["يقوم بوظيفتي الربط وإعادة التمركز فقط.", "يقوم بجميع الوظائف الأربع: Allocation, Linking, Relocation, Loading.", "يقوم بوظيفة واحدة فقط وهي التحميل (Loading)، بينما يتم حجز الذاكرة وإعادة التمركز مسبقاً من قِبل المبرمج أثناء كتابة كود التجميع، ولا يحتاج للربط.", "يقوم بحجز الذاكرة والربط دون تحميل."], "correct_answer": 2, "explanation_ar": "المحمل المطلق (Absolute Loader) هو أبسط أنواع المحملات؛ حيث يُجمّع البرنامج لعنوان فيزيائي محدد مسبقاً (Absolute address). لذلك لا يقوم هذا اللودر بأي إعادة تمركز أو ربط، ويكون حجز الذاكرة محدداً مسبقاً، وتقتصر وظيفته حصراً على قراءة سجلات النص ونسخ شفرة الكائن مباشرة إلى المواقع المحددة في الذاكرة (Loading فقط).", "source_book": "Beck 3rd Ed, p. 119-120", "source_lecture": "linkers and loadoers.pdf (Slide 4)", "source_exam": "Fall 2019 Midterm", "skill": "فهم طبيعة وحدود المحمل المطلق Absolute Loader"}, "Q71": {"id": "Q71", "unit": 4, "unit_name_ar": "الوحدة 4: برامج التحميل والربط", "topic": "Bootstrap Loader Operation", "type": "mcq", "difficulty": "متوسط", "question_ar": "كيف يبدأ محمل الإقلاع الذاتي (Bootstrap Loader) عمله عند بدء تشغيل الحاسوب من الصفر؟", "options": ["يتم تشغيله بواسطة مترجم لغة سي من القرص الصلب.", "يُحمل في موقع ذاكرة ثابت (مثل العنوان 0) بواسطة آلية عتادية (Hardware button أو Initial Program Load - IPL)، ثم يقوم بقراءة نواة نظام التشغيل من جهاز إدخال محدد وتحميلها في الذاكرة ثم ينقل التحكم إليها.", "يقوم باستدعاء محمل الربط Linking Loader من الذاكرة العشوائية RAM.", "يقوم بحساب جدول الرموز الخارجية ESTAB لجميع البرامج في نظام التشغيل."], "correct_answer": 1, "explanation_ar": "محمل الإقلاع (Bootstrap Loader) هو محمل مطلق خاص يُقرأ إلى الذاكرة في عنوان ثابت (غالباً العنوان 0) عبر إشارة عتادية (IPL). يقوم هذا المحمل الصغير بقراءة أول مقطع برمجي من نظام التشغيل (OS Kernel) من القرص وتخزينه في الذاكرة، ثم يقفز لتسليم زمام القيادة لنظام التشغيل ليبدأ عمله.", "source_book": "Beck 3rd Ed, p. 123-125", "source_lecture": "linkers and loadoers.pdf (Slide 5)", "source_exam": "Fall 2024 Gr_B Q4", "skill": "فهم آلية عمل محمل الإقلاع الذاتي Bootstrap Loader"}, "Q72": {"id": "Q72", "unit": 4, "unit_name_ar": "الوحدة 4: برامج التحميل والربط", "topic": "Need for Relocation in Multiprogramming", "type": "mcq", "difficulty": "سهل", "question_ar": "لماذا تُعد خاصية إعادة التمركز (Relocation) مطلباً حتمياً في أنظمة التشغيل متعددة البرمجة (Multiprogramming Systems)؟", "options": ["لأن الذاكرة تكون دائماً خالية تماماً عند تشغيل أي برنامج.", "لأنه يستحيل التنبؤ مسبقاً أثناء التجميع بأي موقع من الذاكرة سيكون شاغراً ومتاحاً للبرنامج عند تشغيله، مما يتطلب تعديل العناوين لتناسب موقع التحميل الفعلي.", "لأن المجمع يرفض توليد برامج بدون سجلات نص.", "لأن مسجلات المعالج يتغير حجمها في كل عملية تشغيل."], "correct_answer": 1, "explanation_ar": "في بيئات تعدد البرامج، تشترك عدة برامج في الذاكرة في نفس الوقت. ولا يمكن للمبرمج أو المجمع معرفة العنوان الفيزيائي الذي سيخصصه نظام التشغيل للبرنامج مسبقاً. لذا يُجمّع البرنامج انطلاقاً من العنوان النسبي 0، ويتولى المحمل النسبي تعديل العناوين الحقيقية بإضافة عنوان البداية الفعلي المخصص للبرنامج في الذاكرة.", "source_book": "Beck 3rd Ed, p. 120", "source_lecture": "linkers and loadoers.pdf (Slide 6)", "source_exam": "Fall 2024 Gr_A Q4", "skill": "إدراك ضرورة إعادة التمركز في أنظمة التشغيل الحديثة"}, "Q73": {"id": "Q73", "unit": 4, "unit_name_ar": "الوحدة 4: برامج التحميل والربط", "topic": "Relocation Bit Mask in SIC", "type": "mcq", "difficulty": "متوسط", "question_ar": "في المحمل النسبي لحاسوب SIC القياسي، كيف يُستخدم قناع بتات إعادة التمركز (Relocation Bit Mask) المكتوب في سجل النص، وماذا يعني البت ذو القيمة 1؟", "options": ["البت 1 يعني أن البايت المقابل يحتوي على خطأ في المعالجة.", "يحتل القناع 12 بت (3 خانات hex)، وكل بت يمثل كلمة من 3 بايت في سجل النص؛ والقيمة 1 تعني أن حقل العنوان في هذه الكلمة يحتاج لإعادة تمركز بإضافة عنوان بداية البرنامج.", "البت 1 يعني أن الكلمة عبارة عن تعليمة توقف HALT.", "القناع يحدد سرعة نقل البيانات بين الذاكرة والقرص الصلب."], "correct_answer": 1, "explanation_ar": "في SIC القياسي، يحتوي سجل النص على قناع بتات (Bit Mask) بطول 12 بت (الأعمدة 10-12). كل بت يناظر كلمة كاملة (3 بايت) في السجل. إذا كان البت مساوياً 1، فهذا يعني أن هذه الكلمة تحتوي على عنوان ذاكرة يحتاج إلى إعادة تمركز (إضافة عنوان بداية البرنامج إليه). أما إذا كان 0، فالكلمة ثابت عددي أو تعليمة لا تحتوي على عنوان قابل للتعديل.", "source_book": "Beck 3rd Ed, p. 121-123", "source_lecture": "linkers and loadoers.pdf (Slide 8-11)", "source_exam": "Fall 2024 Gr_A Q4", "skill": "فهم هيكل وآلية عمل قناع بتات إعادة التمركز Bit Mask"}, "Q74": {"id": "Q74", "unit": 4, "unit_name_ar": "الوحدة 4: برامج التحميل والربط", "topic": "Bit Mask Binary Decoding", "type": "calc", "difficulty": "متوسط", "question_ar": "ورد في سجل نص لحاسوب SIC القياسي قناع البتات التالي: FEC بالسداسي عشر. كم عدد الكلمات (Words) في هذا السجل التي تتطلب إعادة تمركز (أي التي يقابلها البت 1)؟", "accepted_answers": ["9", "تسعة"], "explanation_ar": "نقوم بتحويل القيمة FEC من السداسي عشر إلى النظام الثنائي:\nF = 1111\nE = 1110\nC = 1100\nالسلسلة الثنائية الناتجة هي: 1111 1110 1100.\nبِعَدّ الخانات التي قيمتها 1:\n4 (في F) + 3 (في E) + 2 (في C) = 9 بتات قيمتها 1.\nإذن، هناك 9 كلمات تتطلب إعادة تمركز.", "source_book": "Beck 3rd Ed, p. 122", "source_lecture": "linkers and loadoers.pdf (Slide 10)", "source_exam": "CS431 Final Fall 2024 Gr_A", "skill": "فك شفرة قناع البتات وعد الكلمات المطلوب إعادة تمركزها"}, "Q75": {"id": "Q75", "unit": 4, "unit_name_ar": "الوحدة 4: برامج التحميل والربط", "topic": "Bit Mask vs Modification Records Comparison", "type": "mcq", "difficulty": "متوسط", "question_ar": "متى يكون استخدام سجلات التعديل (Modification Records) أكثر كفاءة واقتصاداً في حجم ملف الكائن مقارنة بأسلوب قناع البتات (Relocation Bit Mask)؟", "options": ["عندما تتطلب جميع التعليمات في البرنامج إعادة تمركز بلا استثناء.", "عندما تكون نسبة التعليمات التي تتطلب إعادة تمركز ضئيلة جداً في البرنامج (كما في معمارية SIC/XE حيث معظم التعليمات نسبية).", "في الحواسب القياسية التي لا تدعم إلا نمط العنونة المباشرة.", "عندما لا يحتوي البرنامج على أي سجلات نص."], "correct_answer": 1, "explanation_ar": "في SIC/XE، تعتمد الغالبية العظمى من التعليمات على العنونة النسبية (PC-relative و Base-relative) التي لا تتطلب إعادة تمركز، ولا تحتاج للتعديل إلا تعليمات Format 4 النادرة. في هذه الحالة، كتابة سجل M لكل تعليمة Format 4 يوفر مساحة كبيرة مقارنة بفرض حقل قناع بتات في كل سجل نص كما هو الحال في SIC القياسي.", "source_book": "Beck 3rd Ed, p. 123", "source_lecture": "linkers and loadoers.pdf (Slide 12)", "source_exam": "Fall 2024 Gr_B Q4", "skill": "المقارنة التحليلية بين سجلات M وقناع البتات"}, "Q76": {"id": "Q76", "unit": 4, "unit_name_ar": "الوحدة 4: برامج التحميل والربط", "topic": "Linking Loader Pass 1 Algorithm", "type": "mcq", "difficulty": "متوسط", "question_ar": "ما هي المسؤولية الحصرية للمرور الأول (Pass 1) في خوارزمية محمل الربط المباشر (Linking Loader)؟", "options": ["تحميل شفرة الكائن المأخوذة من سجلات النص إلى خلايا الذاكرة الفعلية.", "تعيين عناوين التحميل الحقيقية لجميع أقسام التحكم (CSADDR)، وبناء جدول الرموز الخارجية (ESTAB) بتسجيل كافة الرموز المصدرة وعناوينها المطلقة.", "تعديل الذاكرة وتنفيذ عمليات الجمع والطرح المسجلة في سجلات M.", "إصدار الأمر للمعالج لبدء تشغيل البرنامج."], "correct_answer": 1, "explanation_ar": "في Pass 1 لمحمل الربط، يقرأ اللودر سجلات الرأس (H) وسجلات التعريف (D) فقط لكل أقسام التحكم، ويقوم بحساب عنوان البداية لكل قسم (CSADDR)، ويدرج أسماء الأقسام والرموز الخارجية المصدرة في جدول الرموز الخارجية (ESTAB) مع عناوينها المطلقة في الذاكرة. لا يتم تحميل شفرة النص في Pass 1.", "source_book": "Beck 3rd Ed, p. 132-135", "source_lecture": "linkers and loadoers.pdf (Slide 18)", "source_exam": "Fall 2019 Final Q3", "skill": "فهم خوارزمية المرور الأول لمحمل الربط وبناء ESTAB"}, "Q77": {"id": "Q77", "unit": 4, "unit_name_ar": "الوحدة 4: برامج التحميل والربط", "topic": "Linking Loader Pass 2 Algorithm", "type": "mcq", "difficulty": "متوسط", "question_ar": "ما هي العمليات التي ينفذها المرور الثاني (Pass 2) في محمل الربط المباشر (Linking Loader)؟", "options": ["بناء جدول ESTAB من الصفر وحساب أطوال الأقسام.", "قراءة سجلات النص (T) ونسخ شفرة الكائن إلى الذاكرة، ثم قراءة سجلات التعديل (M) وحل المراجع الخارجية وإعادة التمركز بالاستعانة بجدول ESTAB، وتعيين عنوان التنفيذ.", "حذف سجلات التعديل وطباعة البرنامج بلغة التجميع.", "توليد ملفات مكتبية ديناميكية على القرص الصلب."], "correct_answer": 1, "explanation_ar": "في Pass 2، يقوم اللودر بقراءة سجلات النص (T) ونقل شفرة الكائن إلى خلايا الذاكرة المخصصة لكل قسم. بعد ذلك، يقرأ سجلات التعديل (M) ويبحث عن قيم الرموز الخارجية في جدول ESTAB الذي بُني في Pass 1 ويقوم بجمعها أو طرحها من العناوين في الذاكرة، ثم يحدد عنوان بدء التنفيذ (EXECADDR).", "source_book": "Beck 3rd Ed, p. 135-138", "source_lecture": "linkers and loadoers.pdf (Slide 19)", "source_exam": "Fall 2019 Final", "skill": "فهم خوارزمية المرور الثاني لمحمل الربط وتنفيذ التعديل والتحميل"}, "Q78": {"id": "Q78", "unit": 4, "unit_name_ar": "الوحدة 4: برامج التحميل والربط", "topic": "CSADDR Calculation Across Control Sections", "type": "calc", "difficulty": "متوسط", "question_ar": "برنامج يتكون من 3 أقسام تحكم، وقام نظام التشغيل بتحديد عنوان البداية PROGADDR = 4000h. إذا كان طول القسم الأول 1000h، وطول القسم الثاني 0800h، فما هو عنوان البداية (CSADDR) للقسم الثاني والقسم الثالث على الترتيب بالسداسي عشر؟", "options": ["القسم الثاني: 5000h | القسم الثالث: 5800h.", "القسم الثاني: 4000h | القسم الثالث: 4800h.", "القسم الثاني: 5000h | القسم الثالث: 6000h.", "القسم الثاني: 4800h | القسم الثالث: 5800h."], "correct_answer": 0, "explanation_ar": "يبدأ القسم الأول عند: CSADDR1 = PROGADDR = 4000h.\nعنوان بداية القسم الثاني: CSADDR2 = CSADDR1 + CSLTH1 = 4000h + 1000h = 5000h.\nعنوان بداية القسم الثالث: CSADDR3 = CSADDR2 + CSLTH2 = 5000h + 0800h = 5800h.", "source_book": "Beck 3rd Ed, p. 132-134", "source_lecture": "linkers and loadoers.pdf (Slide 20)", "source_exam": "CS431 Final Fall 2024 Gr_A", "skill": "حساب عناوين تحميل أقسام التحكم المتعاقبة CSADDR"}, "Q79": {"id": "Q79", "unit": 4, "unit_name_ar": "الوحدة 4: برامج التحميل والربط", "topic": "ESTAB Symbol Address Resolution", "type": "calc", "difficulty": "سهل", "question_ar": "حُمّل قسم التحكم MAIN عند العنوان المطلق 4000h في الذاكرة. إذا كان القسم يحتوي على سجل تعريف يتضمن الرمز BUFFER بعنوان نسبي 0020h داخل القسم، فما هي القيمة المطلقة لعنوان BUFFER التي ستُسجل في جدول ESTAB؟", "accepted_answers": ["4020", "004020", "0x4020", "0x004020"], "explanation_ar": "القاعدة في حساب العنوان المطلق للرمز الخارجي داخل جدول الرموز الخارجية هي:\nESTAB Address = CSADDR + Symbol Relative Address\n= 4000h + 0020h = 4020h.", "source_book": "Beck 3rd Ed, p. 133", "source_lecture": "linkers and loadoers.pdf (Slide 21)", "source_exam": "Fall 2024 Gr_A Q4", "skill": "حساب العنوان المطلق للرموز في جدول ESTAB"}, "Q80": {"id": "Q80", "unit": 4, "unit_name_ar": "الوحدة 4: برامج التحميل والربط", "topic": "M-Record Memory Address Resolution", "type": "calc", "difficulty": "متقدم", "question_ar": "أثناء تنفيذ المرور الثاني للودر، كان الموقع في الذاكرة يحتوي على القيمة 000040h. وصادف اللودر السجل: M00001205+LISTB. إذا كانت القيمة المسجلة في جدول ESTAB للرمز LISTB هي 6000h، فما هي القيمة النهائية المعدلة التي ستُكتب في ذلك الموقع في الذاكرة بالسداسي عشر؟", "accepted_answers": ["006040", "6040", "0x006040", "0x6040"], "explanation_ar": "يقوم اللودر بقراءة القيمة الحالية في الذاكرة (000040h) ويضيف إليها قيمة الرمز الخارجي من ESTAB (6000h) وفق العملية المحددة في سجل M ('+'):\nالقيمة المعدلة = 000040h + 006000h = 006040h.", "source_book": "Beck 3rd Ed, p. 136-137", "source_lecture": "linkers and loadoers.pdf (Slide 22)", "source_exam": "CS431 Final Fall 2024 Gr_B", "skill": "تطبيق عملية التعديل والربط في الذاكرة بواسطة سجل M وجدول ESTAB"}, "Q81": {"id": "Q81", "unit": 4, "unit_name_ar": "الوحدة 4: برامج التحميل والربط", "topic": "Role of PROGADDR", "type": "mcq", "difficulty": "سهل", "question_ar": "في محمل الربط المباشر، ما هو المتغير PROGADDR ومن أين يستمد قيمته؟", "options": ["هو عنوان أول رمز في جدول SYMTAB، ويستمد من سجل H الأول.", "هو عنوان بداية تحميل البرنامج الإجمالي في الذاكرة الفيزيائية، ويستمد قيمته من نظام التشغيل (Operating System).", "هو طول أطول قسم تحكم في البرنامج.", "هو عنوان أول خطأ يحدث أثناء المرور الأول."], "correct_answer": 1, "explanation_ar": "المتغير PROGADDR (Program Load Address) يمثل العنوان الأساسي في الذاكرة المخصصة لتحميل البرنامج، وتقوم بيئة نظام التشغيل بتزويد اللودر بهذه القيمة وفقاً لمساحات الذاكرة المتاحة في جدول إدارة الذاكرة بالنظام.", "source_book": "Beck 3rd Ed, p. 132", "source_lecture": "linkers and loadoers.pdf (Slide 19)", "source_exam": "Fall 2024 Gr_A", "skill": "فهم دور ومصدر المتغير PROGADDR"}, "Q82": {"id": "Q82", "unit": 4, "unit_name_ar": "الوحدة 4: برامج التحميل والربط", "topic": "Role of EXECADDR", "type": "mcq", "difficulty": "متوسط", "question_ar": "كيف يتم تحديد قيمة متغير عنوان التنفيذ (EXECADDR) أثناء عمليتي الربط والتحميل؟", "options": ["يُحسب بجمع أطوال جميع أقسام التحكم.", "يُؤخذ من حقل العنوان في سجل النهاية (E) الخاص بقسم التحكم الأول، ويُعاد توجيهه بإضافة عنوان تحميل ذلك القسم (CSADDR) إليه، ثم يُسلّم لنظام التشغيل لبدء التنفيذ.", "يُحدد عشوائياً بواسطة المعالج عند اكتمال التحميل.", "يُؤخذ دائماً من سجل النهاية التابع لآخر قسم تحكم."], "correct_answer": 1, "explanation_ar": "متغير EXECADDR يحمل عنوان أول تعليمة يبدأ عندها تشغيل البرنامج ككل. يستخرجه اللودر من سجل النهاية (End Record) للقسم الأول (مضافاً إليه عنوان تحميل ذلك القسم CSADDR)، وعند انتهاء Pass 2 يمرر اللودر هذا العنوان لنظام التشغيل لكي يضبط عداد البرنامج PC عليه ويبدأ التنفيذ.", "source_book": "Beck 3rd Ed, p. 133", "source_lecture": "linkers and loadoers.pdf (Slide 22)", "source_exam": "linkers and loadoers slide 22", "skill": "تحديد مصدر واستخدام عنوان التنفيذ EXECADDR"}, "Q83": {"id": "Q83", "unit": 4, "unit_name_ar": "الوحدة 4: برامج التحميل والربط", "topic": "Machine-Dependent vs Machine-Independent Loader Features", "type": "mcq", "difficulty": "متوسط", "question_ar": "وفق التصنيف العلمي المعتمد لبرامج التحميل والربط، أي من الخواص التالية تُعد خاصية مستقلة عن بنية الآلة (Machine-Independent Feature)؟", "options": ["إعادة التمركز (Relocation) بواسطة قناع بتات إعادة التمركز.", "الربط المعتمد على حجم العناوين وحقول التعليمات (Linking).", "البحث التلقائي في المكتبات (Automatic Library Search) وخيارات المحمل (Loader Options).", "تعديل أنصاف البايتات في سجلات M لتعليمات Format 4."], "correct_answer": 2, "explanation_ar": "الخواص المعتمدة على الآلة (Machine-Dependent) هي إعادة التمركز والربط لأنها تعتمد مباشرة على بنية التعليمات وأحجام العناوين وسجلات المعالج. أما الخواص المستقلة عن الآلة (Machine-Independent) فهي: البحث التلقائي في المكتبات (Automatic Library Search) وخيارات المحمل (Loader Options مثل INCLUDE, DELETE, CHANGE) لأنها تتعامل مع ملفات الكائن وبنيتها المنطقية المجردة.", "source_book": "Beck 3rd Ed, p. 142-145", "source_lecture": "linkers and loadoers.pdf (Slide 24)", "source_exam": "Audited Report Sec 2.5 & Fall 2024 Gr_B", "skill": "تصنيف خواص اللودر إلى معتمدة ومستقلة عن الآلة بدقة علمية"}, "Q84": {"id": "Q84", "unit": 4, "unit_name_ar": "الوحدة 4: برامج التحميل والربط", "topic": "Automatic Library Search Mechanism", "type": "mcq", "difficulty": "متوسط", "question_ar": "كيف يتعامل محمل الربط مع الرموز الخارجية غير المحلولة عبر ميزة البحث التلقائي في المكتبات (Automatic Library Search)؟", "options": ["يقوم بتوليد شفرات فارغة بدلاً منها وإكمال التنفيذ.", "يقوم بالبحث التلقائي في ملفات مكتبات الكائن المحددة مسبقاً للعثور على أقسام التحكم التي تُعرّف تلك الرموز، وتحميلها تلقائياً وحل المراجع العالقة.", "يطلب من المستخدم كتابة كود التجميع للدوال الناقصة في سطر الأوامر فوراً.", "يقوم بحذف جميع الاستدعاءات التي تشير إلى تلك الرموز من الذاكرة."], "correct_answer": 1, "explanation_ar": "عند نهاية Pass 1، إذا بقيت رموز خارجية مسجلة في سجلات Refer ولكن لم تُعرّف في أي من ملفات الكائن الرئيسية، يقوم اللودر بفحص مكتبات النظام القياسية، وعندما يجد قسماً يعرف الرمز المطلوب يقوم بتحميله ومعالجته كأنه جزء من البرنامج حتى تكتمل جميع المراجع.", "source_book": "Beck 3rd Ed, p. 142-144", "source_lecture": "linkers and loadoers.pdf (Slide 25)", "source_exam": "Fall 2024 Gr_A", "skill": "فهم آلية البحث التلقائي في المكتبات"}, "Q85": {"id": "Q85", "unit": 4, "unit_name_ar": "الوحدة 4: برامج التحميل والربط", "topic": "Loader Options Command INCLUDE", "type": "mcq", "difficulty": "متوسط", "question_ar": "أي من أوامر خيارات المحمل (Loader Options) يُستخدم لتوجيه اللودر لإدراج قسم تحكم معين من مكتبة خارجية حتى وإن لم يَرِد له أي استدعاء صريح في كود البرنامج؟", "options": ["DELETE", "CHANGE", "INCLUDE", "NOCALL"], "correct_answer": 2, "explanation_ar": "الأمر INCLUDE (program-name, library-name) يسمح للمبرمج بتوجيه المحمل ليقوم بجلب قسم تحكم محدد من مكتبة وتضمينه مباشرة في الذاكرة مع البرنامج، وهو مفيد جداً لإدراج أدوات تتبع الأخطاء أو حزم التوسعة دون الحاجة لتعديل الكود المصدري وإعادة تجميعه.", "source_book": "Beck 3rd Ed, p. 144-145", "source_lecture": "linkers and loadoers.pdf (Slide 26)", "source_exam": "CS431 Final Fall 2019", "skill": "معرفة وظائف أوامر خيارات المحمل Loader Options"}, "Q86": {"id": "Q86", "unit": 4, "unit_name_ar": "الوحدة 4: برامج التحميل والربط", "topic": "Linkage Editor vs Linking Loader", "type": "mcq", "difficulty": "متقدم", "question_ar": "ما هو الفارق الجوهري في آلية العمل والناتج بين محرر الربط (Linkage Editor) ومحمل الربط (Linking Loader)؟", "options": ["محمل الربط يولد ملفاً تنفيذياً على القرص، ومحرر الربط يعمل فقط في الذاكرة RAM.", "محمل الربط يقوم بعمليتي الربط والتحميل معاً مباشرة في الذاكرة عند كل تشغيل للبرنامج؛ بينما محرر الربط يقوم بالربط وإعادة التمركز مرة واحدة فقط وينتج ملف برنامج كائن مرتبط وقابل للتشغيل يحفظه على القرص، مما يسمح بتحميله مستقبلاً بمحمل نسبي بسيط وسريع.", "محرر الربط مخصص للغات عالية المستوى ومحمل الربط مخصص للغة التجميع فقط.", "لا يوجد أي فرق تشغيلي بينهما."], "correct_answer": 1, "explanation_ar": "الفارق الجوهري هو: Linking Loader يربط ويحمّل مباشرة في الذاكرة العشوائية RAM في كل مرة يُنفذ فيها البرنامج (وهو ما يهدر وقتاً إذا تكرر التشغيل). أما Linkage Editor فيقوم بحل جميع المراجع والربط مسبقاً وينتج ملفاً تنفيذياً واحداً مرتبطاً (Linked Object Program) ويحفظه على القرص، وعند التشغيل يتولى محمل نسبي بسيط (Simple Relocating Loader) نقله للذاكرة بسرعة فائقة دون تكرار جهد الربط.", "source_book": "Beck 3rd Ed, p. 145-147", "source_lecture": "linkers and loadoers.pdf (Slide 28)", "source_exam": "Fall 2019 Final Q3", "skill": "المقارنة التحليلية العميقة بين Linkage Editor و Linking Loader"}, "Q87": {"id": "Q87", "unit": 4, "unit_name_ar": "الوحدة 4: برامج التحميل والربط", "topic": "Dynamic Linking Advantages", "type": "mcq", "difficulty": "متوسط", "question_ar": "ما هي الميزة التشغيلية الأهم للربط الديناميكي (Dynamic Linking / DLL) مقارنة بالربط الاستاتيكي؟", "options": ["جعل البرنامج ينفذ بسرعة أكبر في أول استدعاء.", "تأجيل ربط الدوال الفرعية حتى زمن الاستدعاء الفعلي أثناء التشغيل، مما يوفر مساحة الذاكرة ويتيح لعدة برامج مشاركة نسخة واحدة من المكتبة، مع سهولة تحديث المكتبات دون إعادة تجميع التطبيقات.", "إلغاء الحاجة لوجود نظام تشغيل على الحاسوب.", "تحويل تعليمات المعالج إلى لغة جافا."], "correct_answer": 1, "explanation_ar": "الربط الديناميكي (Dynamic Linking) يؤجل ربط وتحميل الوحدات الفرعية حتى وقت استدعائها الفعلي (Load-on-call). مزاياه: توفير الذاكرة لأن البرامج التي لا تستدعي دوال معينة لا تحمّلها، مشاركة نسخة واحدة من الشفرة في الذاكرة بين عمليات متعددة، وإمكانية ترقية وتحديث ملفات المكتبات دون الحاجة لإعادة ترجمة وربط البرامج التطبيقية المستفيدة منها.", "source_book": "Beck 3rd Ed, p. 147-150", "source_lecture": "linkers and loadoers.pdf (Slide 30)", "source_exam": "Fall 2024 Gr_B Q4", "skill": "فهم مزايا وتطبيقات الربط الديناميكي Dynamic Linking"}, "Q88": {"id": "Q88", "unit": 4, "unit_name_ar": "الوحدة 4: برامج التحميل والربط", "topic": "Absolute Loader Incapability of Relocation", "type": "tf", "difficulty": "سهل", "question_ar": "يستطيع المحمل المطلق (Absolute Loader) تعديل عناوين المعاملات داخل البرنامج إذا قام نظام التشغيل بتحميله في عنوان ذاكرة مختلف عن العنوان الذي تم تحديده أثناء التجميع.", "options": ["صح", "خطأ"], "correct_answer": 1, "explanation_ar": "العبارة خطأ تماماً. المحمل المطلق مصمم لينسخ شفرة الكائن كما هي بالضبط إلى العناوين المحددة في سجلات النص، ولا يملك أي آلية أو خوارزمية لتعديل العناوين أو إعادة التمركز. وإذا وُضع البرنامج في غير موقعه المحدد سلفاً، سيفشل تنفيذه حتماً.", "source_book": "Beck 3rd Ed, p. 119", "source_lecture": "linkers and loadoers.pdf (Slide 4)", "source_exam": "Fall 2019 Midterm", "skill": "إدراك عجز المحمل المطلق عن إجراء أي إعادة تمركز"}, "Q89": {"id": "Q89", "unit": 4, "unit_name_ar": "الوحدة 4: برامج التحميل والربط", "topic": "ESTAB Timing in Linking Loader", "type": "tf", "difficulty": "متوسط", "question_ar": "في محمل الربط المباشر ثنائي المرور، يتم بناء جدول الرموز الخارجية (ESTAB) وإدراج الرموز فيه أثناء المرور الثاني (Pass 2) بالتزامن مع قراءة سجلات النص.", "options": ["صح", "خطأ"], "correct_answer": 1, "explanation_ar": "العبارة خطأ. جدول الرموز الخارجية (ESTAB) يُبنى بالكامل أثناء المرور الأول (Pass 1) بقراءة سجلات الرأس H وسجلات التعريف D. أما في المرور الثاني (Pass 2)، فإن جدول ESTAB يكون جاهزاً ومكتملاً بالفعل ويُستخدم فقط كمرجع للقراءة والبحث لحل قيم سجلات التعديل M.", "source_book": "Beck 3rd Ed, p. 132-135", "source_lecture": "linkers and loadoers.pdf (Slide 18)", "source_exam": "CS431 Final Fall 2024 Gr_B", "skill": "فهم التوقيت الدقيق لبناء واستخدام جدول ESTAB عبر المرورين"}, "Q90": {"id": "Q90", "unit": 4, "unit_name_ar": "الوحدة 4: برامج التحميل والربط", "topic": "Duplicate External Symbol Error", "type": "error", "difficulty": "متوسط", "question_ar": "إذا واجه محمل الربط أثناء تنفيذ المرور الأول رمقاً معرّفاً في سجل تعريف (D) لقسم تحكم، وتبين أن هذا الرمز موجود بالفعل ومسجل مسبقاً في جدول الرموز الخارجية (ESTAB)، فما هو التصرف الذي تتخذه خوارزمية اللودر؟", "options": ["يقوم بتحديث عنوان الرمز بالجديد دون أي رسائل.", "يقوم برفض البرنامج فوراً وإصدار خطأ 'Duplicate External Symbol'، حيث لا يُسمح بتعريف نفس الرمز الخارجي في أكثر من قسم تحكم واحد.", "يقوم بإنشاء سجل نصي جديد في الذاكرة.", "يقوم بحذف قسم التحكم الثاني بالكامل."], "correct_answer": 1, "explanation_ar": "في خوارزمية محمل الربط (Pass 1)، عند قراءة أي رمز من سجل D، يتم أولاً البحث عنه في ESTAB. فإذا وُجد مسبقاً، تطلق الخوارزمية خطأ تكرار تعريف الرمز الخارجي (Duplicate External Symbol Error)، لأن كل رمز خارجي يجب أن يمتلك موقعاً تعريفياً فريداً لضمان عدم حدوث تضارب في الربط.", "source_book": "Beck 3rd Ed, p. 134", "source_lecture": "linkers and loadoers.pdf (Slide 21)", "source_exam": "linkers and loadoers slide 21", "skill": "معرفة معالجة الأخطاء والتضارب في جدول ESTAB"}};
+        const EXAM_MODELS = {"model_20_a": {"id": "model_20_a", "duration_minutes": 20, "title_ar": "الاختبار القصير السريع (النموذج أ)", "subtitle_ar": "20 دقيقة - 12 سؤالاً مركّزاً لتثبيت المفاهيم والمراجعة السريعة", "question_ids": ["Q01", "Q05", "Q09", "Q24", "Q28", "Q36", "Q48", "Q50", "Q54", "Q69", "Q70", "Q74"]}, "model_20_b": {"id": "model_20_b", "duration_minutes": 20, "title_ar": "الاختبار القصير السريع (النموذج ب)", "subtitle_ar": "20 دقيقة - 12 سؤالاً تطبيقياً وحسابات سريعة", "question_ids": ["Q02", "Q06", "Q10", "Q25", "Q29", "Q37", "Q49", "Q51", "Q55", "Q71", "Q72", "Q78"]}, "model_20_c": {"id": "model_20_c", "duration_minutes": 20, "title_ar": "الاختبار القصير السريع (النموذج ج)", "subtitle_ar": "20 دقيقة - 12 سؤالاً دقيقاً في التوجيهات والسجلات وإعادة التمركز", "question_ids": ["Q03", "Q07", "Q15", "Q26", "Q30", "Q42", "Q52", "Q53", "Q56", "Q73", "Q76", "Q83"]}, "model_60_a": {"id": "model_60_a", "duration_minutes": 60, "title_ar": "محاكاة الامتحان النصفي (النموذج أ)", "subtitle_ar": "60 دقيقة - 24 سؤالاً شاملاً لقياس عمق الفهم النظري والتطبيقي", "question_ids": ["Q01", "Q04", "Q07", "Q11", "Q13", "Q16", "Q24", "Q27", "Q31", "Q34", "Q38", "Q43", "Q48", "Q51", "Q54", "Q57", "Q61", "Q64", "Q69", "Q72", "Q75", "Q78", "Q80", "Q86"]}, "model_60_b": {"id": "model_60_b", "duration_minutes": 60, "title_ar": "محاكاة الامتحان النصفي (النموذج ب)", "subtitle_ar": "60 دقيقة - 24 سؤالاً متقدماً مع التركيز على تتبع الأخطاء وشفرات الكائن", "question_ids": ["Q02", "Q05", "Q08", "Q12", "Q14", "Q21", "Q25", "Q28", "Q32", "Q35", "Q39", "Q44", "Q49", "Q52", "Q55", "Q58", "Q62", "Q67", "Q70", "Q73", "Q76", "Q79", "Q83", "Q87"]}, "model_60_c": {"id": "model_60_c", "duration_minutes": 60, "title_ar": "محاكاة الامتحان النصفي (النموذج ج)", "subtitle_ar": "60 دقيقة - 24 سؤالاً في حسابات الإزاحات والسجلات وخوارزميات المجمع واللودر", "question_ids": ["Q03", "Q06", "Q09", "Q15", "Q18", "Q22", "Q26", "Q29", "Q33", "Q36", "Q40", "Q46", "Q50", "Q53", "Q56", "Q59", "Q63", "Q66", "Q71", "Q74", "Q77", "Q81", "Q84", "Q89"]}, "model_90_a": {"id": "model_90_a", "duration_minutes": 90, "title_ar": "الامتحان الجامعي الشامل (النموذج الذهبي أ)", "subtitle_ar": "90 دقيقة - 36 سؤالاً تحاكي الامتحانات النهائية وتغطي كل جزئية ومسألة", "question_ids": ["Q01", "Q03", "Q05", "Q07", "Q09", "Q11", "Q13", "Q15", "Q21", "Q24", "Q26", "Q28", "Q31", "Q33", "Q36", "Q38", "Q42", "Q46", "Q48", "Q50", "Q51", "Q54", "Q55", "Q57", "Q60", "Q63", "Q67", "Q69", "Q70", "Q73", "Q74", "Q76", "Q78", "Q80", "Q83", "Q86"]}, "model_90_b": {"id": "model_90_b", "duration_minutes": 90, "title_ar": "الامتحان الجامعي الشامل (النموذج الذهبي ب)", "subtitle_ar": "90 دقيقة - 36 سؤالاً لقياس أعلى مستويات التفكير والتحليل وحل المسائل البرمجية", "question_ids": ["Q02", "Q04", "Q06", "Q08", "Q10", "Q12", "Q14", "Q16", "Q23", "Q25", "Q27", "Q29", "Q32", "Q34", "Q37", "Q39", "Q43", "Q47", "Q49", "Q52", "Q53", "Q56", "Q58", "Q61", "Q62", "Q64", "Q68", "Q71", "Q72", "Q75", "Q77", "Q79", "Q81", "Q84", "Q87", "Q90"]}, "model_90_c": {"id": "model_90_c", "duration_minutes": 90, "title_ar": "الامتحان الجامعي الشامل (النموذج الذهبي ج)", "subtitle_ar": "90 دقيقة - 36 سؤالاً مكثفاً مع التركيز على حالات الحافة والتفسيرات الدقيقة", "question_ids": ["Q04", "Q05", "Q08", "Q10", "Q12", "Q15", "Q17", "Q19", "Q20", "Q25", "Q27", "Q30", "Q32", "Q35", "Q37", "Q41", "Q44", "Q45", "Q49", "Q51", "Q53", "Q55", "Q58", "Q59", "Q61", "Q64", "Q65", "Q70", "Q72", "Q74", "Q77", "Q79", "Q81", "Q82", "Q85", "Q88"]}};
+
+        let currentDuration = 20;
+        let activeModel = null;
+        let currentQuestionIndex = 0;
+        let examQuestions = [];
+        let userAnswers = {};
+        let flaggedQuestions = new Set();
+        let timerInterval = null;
+        let remainingSeconds = 0;
+        let totalExamSeconds = 0;
+        let isSubmitted = false;
+        let activeFilter = 'all';
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setupTheme();
+            checkSavedSession();
+            updateManualModelDropdown();
+        });
+
+        function setupTheme() {
+            const savedTheme = localStorage.getItem('cs431_theme') || 'dark';
+            document.body.setAttribute('data-theme', savedTheme);
+            document.getElementById('themeToggle').addEventListener('click', () => {
+                const current = document.body.getAttribute('data-theme');
+                const next = current === 'dark' ? 'light' : 'dark';
+                document.body.setAttribute('data-theme', next);
+                localStorage.setItem('cs431_theme', next);
+            });
+        }
+
+        function selectDuration(dur) {
+            currentDuration = dur;
+            document.querySelectorAll('.duration-card').forEach(c => c.classList.remove('selected'));
+            document.getElementById('durCard' + dur).classList.add('selected');
+            updateManualModelDropdown();
+        }
+
+        function toggleModelSelection() {
+            const mode = document.getElementById('modelSelectMode').value;
+            document.getElementById('manualModelGroup').style.display = mode === 'manual' ? 'block' : 'none';
+        }
+
+        function updateManualModelDropdown() {
+            const select = document.getElementById('manualModelSelect');
+            select.innerHTML = '';
+            const prefix = 'model_' + currentDuration + '_';
+            for (const [mid, m] of Object.entries(EXAM_MODELS)) {
+                if (mid.startsWith(prefix)) {
+                    const opt = document.createElement('option');
+                    opt.value = mid;
+                    opt.textContent = m.title_ar + ' (' + m.subtitle_ar + ')';
+                    select.appendChild(opt);
+                }
+            }
+        }
+
+        function getSmartModel(duration) {
+            const storageKey = 'cs431_last_model_' + duration;
+            const lastModel = localStorage.getItem(storageKey);
+            const availableModels = Object.keys(EXAM_MODELS).filter(m => m.startsWith('model_' + duration + '_'));
+            
+            let chosen = availableModels[0];
+            if (lastModel && availableModels.length > 1) {
+                const remaining = availableModels.filter(m => m !== lastModel);
+                chosen = remaining[Math.floor(Math.random() * remaining.length)];
+            } else {
+                chosen = availableModels[Math.floor(Math.random() * availableModels.length)];
+            }
+            localStorage.setItem(storageKey, chosen);
+            return chosen;
+        }
+
+        function checkSavedSession() {
+            const savedState = localStorage.getItem('cs431_exam_active_state');
+            if (savedState) {
+                try {
+                    const state = JSON.parse(savedState);
+                    if (!state.submitted) {
+                        document.getElementById('resumeBtn').style.display = 'inline-flex';
+                    }
+                } catch (e) {
+                    localStorage.removeItem('cs431_exam_active_state');
+                }
+            }
+        }
+
+        function resumeSavedExam() {
+            const savedState = localStorage.getItem('cs431_exam_active_state');
+            if (!savedState) return;
+            const state = JSON.parse(savedState);
+            activeModel = EXAM_MODELS[state.modelId];
+            examQuestions = activeModel.question_ids.map(id => ALL_QUESTIONS[id]);
+            userAnswers = state.answers || {};
+            flaggedQuestions = new Set(state.flags || []);
+            currentQuestionIndex = state.currentIndex || 0;
+            
+            const now = Date.now();
+            const elapsedSinceTick = Math.floor((now - state.lastTick) / 1000);
+            remainingSeconds = Math.max(0, state.remainingSeconds - elapsedSinceTick);
+            totalExamSeconds = activeModel.duration_minutes * 60;
+            
+            if (remainingSeconds <= 0) {
+                alert('انتهى وقت الاختبار أثناء غيابك، سيتم تسليمه الآن.');
+                finalizeSubmission();
+                return;
+            }
+
+            launchExamView();
+        }
+
+        function startExam() {
+            const mode = document.getElementById('modelSelectMode').value;
+            let modelId = '';
+            if (mode === 'smart') {
+                modelId = getSmartModel(currentDuration);
+            } else {
+                modelId = document.getElementById('manualModelSelect').value;
+            }
+
+            activeModel = EXAM_MODELS[modelId];
+            examQuestions = activeModel.question_ids.map(id => ALL_QUESTIONS[id]);
+            userAnswers = {};
+            flaggedQuestions.clear();
+            currentQuestionIndex = 0;
+            remainingSeconds = activeModel.duration_minutes * 60;
+            totalExamSeconds = remainingSeconds;
+            isSubmitted = false;
+
+            saveExamState();
+            launchExamView();
+        }
+
+        function launchExamView() {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById('viewExam').classList.add('active');
+            document.getElementById('exitExamBtn').style.display = 'inline-flex';
+
+            const name = document.getElementById('studentName').value.trim() || 'طالب برمجة النظم';
+            document.getElementById('candidateNameDisplay').textContent = 'الطالب: ' + name;
+            document.getElementById('examModelBadge').textContent = activeModel.title_ar;
+
+            buildNavGrid();
+            renderQuestion(currentQuestionIndex);
+            startTimer();
+        }
+
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            updateTimerDisplay();
+
+            timerInterval = setInterval(() => {
+                remainingSeconds--;
+                updateTimerDisplay();
+                saveExamState();
+
+                if (remainingSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    alert('انتهى الوقت المحدد للاختبار! سيتم تسليم إجاباتك تلقائياً الآن.');
+                    finalizeSubmission();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(remainingSeconds / 60);
+            const secs = remainingSeconds % 60;
+            const display = (mins < 10 ? '0' : '') + mins + ':' + (secs < 10 ? '0' : '') + secs;
+            const timerEl = document.getElementById('examTimer');
+            timerEl.textContent = display;
+
+            if (remainingSeconds <= 60) {
+                timerEl.className = 'timer-badge danger';
+            } else if (remainingSeconds <= 300) {
+                timerEl.className = 'timer-badge warning';
+            } else {
+                timerEl.className = 'timer-badge';
+            }
+        }
+
+        function saveExamState() {
+            if (isSubmitted || !activeModel) return;
+            const state = {
+                modelId: activeModel.id,
+                remainingSeconds: remainingSeconds,
+                totalExamSeconds: totalExamSeconds,
+                lastTick: Date.now(),
+                answers: userAnswers,
+                flags: Array.from(flaggedQuestions),
+                currentIndex: currentQuestionIndex,
+                studentName: document.getElementById('studentName').value.trim(),
+                submitted: false
+            };
+            localStorage.setItem('cs431_exam_active_state', JSON.stringify(state));
+        }
+
+        function renderQuestion(idx) {
+            currentQuestionIndex = idx;
+            const q = examQuestions[idx];
+
+            document.getElementById('qIndexBadge').textContent = 'سؤال ' + (idx + 1) + ' من ' + examQuestions.length;
+            document.getElementById('qUnitBadge').textContent = 'الوحدة ' + q.unit;
+            document.getElementById('qDiffBadge').textContent = q.difficulty;
+            
+            const diffClass = q.difficulty === 'سهل' ? 'badge-diff-easy' : (q.difficulty === 'متوسط' ? 'badge-diff-med' : 'badge-diff-hard');
+            document.getElementById('qDiffBadge').className = 'badge ' + diffClass;
+
+            const typeNames = {
+                'mcq': 'اختيار من متعدد',
+                'tf': 'صح أو خطأ',
+                'calc': 'مسألة حسابية وتشفير',
+                'error': 'اكتشاف وتصحيح الخطأ'
+            };
+            document.getElementById('qTypeBadge').textContent = typeNames[q.type] || q.type;
+
+            document.getElementById('qText').textContent = q.question_ar;
+
+            const codeBox = document.getElementById('qCodeBox');
+            if (q.code_snippet) {
+                codeBox.textContent = q.code_snippet;
+                codeBox.style.display = 'block';
+            } else {
+                codeBox.style.display = 'none';
+            }
+
+            const optList = document.getElementById('qOptionsList');
+            const calcWrap = document.getElementById('qCalcWrapper');
+            const calcInput = document.getElementById('qCalcInput');
+
+            if (q.options && q.options.length > 0) {
+                calcWrap.style.display = 'none';
+                optList.style.display = 'flex';
+                optList.innerHTML = '';
+
+                const letters = ['أ', 'ب', 'ج', 'د'];
+                q.options.forEach((optText, oIdx) => {
+                    const isSelected = userAnswers[q.id] === oIdx;
+                    const optDiv = document.createElement('div');
+                    optDiv.className = 'option-item' + (isSelected ? ' selected' : '');
+                    optDiv.onclick = () => selectOption(q.id, oIdx);
+
+                    const marker = document.createElement('div');
+                    marker.className = 'option-marker';
+                    marker.textContent = q.type === 'tf' ? (oIdx === 0 ? '✓' : '✗') : (letters[oIdx] || (oIdx + 1));
+
+                    const textSpan = document.createElement('div');
+                    textSpan.className = 'option-text';
+                    textSpan.textContent = optText;
+
+                    optDiv.appendChild(marker);
+                    optDiv.appendChild(textSpan);
+                    optList.appendChild(optDiv);
+                });
+            } else if (q.accepted_answers) {
+                optList.style.display = 'none';
+                calcWrap.style.display = 'flex';
+                calcInput.value = userAnswers[q.id] || '';
+                calcInput.focus();
+            }
+
+            document.getElementById('prevBtn').disabled = idx === 0;
+            document.getElementById('nextBtn').textContent = idx === examQuestions.length - 1 ? 'إنهاء ومراجعة' : 'السؤال التالي →';
+
+            const flagBtn = document.getElementById('flagBtn');
+            if (flaggedQuestions.has(q.id)) {
+                flagBtn.textContent = '★ إزالة التمييز';
+                flagBtn.className = 'btn btn-warning';
+            } else {
+                flagBtn.textContent = '⚐ تمييز للمراجعة';
+                flagBtn.className = 'btn btn-secondary';
+            }
+
+            updateNavGrid();
+        }
+
+        function selectOption(qid, optIdx) {
+            userAnswers[qid] = optIdx;
+            saveExamState();
+            renderQuestion(currentQuestionIndex);
+        }
+
+        function saveCurrentCalcAnswer() {
+            const q = examQuestions[currentQuestionIndex];
+            const val = document.getElementById('qCalcInput').value.trim();
+            if (val) {
+                userAnswers[q.id] = val;
+            } else {
+                delete userAnswers[q.id];
+            }
+            saveExamState();
+            updateNavGrid();
+        }
+
+        function clearCurrentAnswer() {
+            const q = examQuestions[currentQuestionIndex];
+            delete userAnswers[q.id];
+            saveExamState();
+            renderQuestion(currentQuestionIndex);
+        }
+
+        function toggleFlagCurrent() {
+            const q = examQuestions[currentQuestionIndex];
+            if (flaggedQuestions.has(q.id)) {
+                flaggedQuestions.delete(q.id);
+            } else {
+                flaggedQuestions.add(q.id);
+            }
+            saveExamState();
+            renderQuestion(currentQuestionIndex);
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                renderQuestion(currentQuestionIndex - 1);
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < examQuestions.length - 1) {
+                renderQuestion(currentQuestionIndex + 1);
+            } else {
+                promptSubmitModal();
+            }
+        }
+
+        function buildNavGrid() {
+            const grid = document.getElementById('navGrid');
+            grid.innerHTML = '';
+            examQuestions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'grid-btn';
+                btn.id = 'gridBtn_' + idx;
+                btn.textContent = idx + 1;
+                btn.onclick = () => renderQuestion(idx);
+                grid.appendChild(btn);
+            });
+            updateNavGrid();
+        }
+
+        function updateNavGrid() {
+            let answeredCount = 0;
+            examQuestions.forEach((q, idx) => {
+                const btn = document.getElementById('gridBtn_' + idx);
+                if (!btn) return;
+                btn.className = 'grid-btn';
+                if (idx === currentQuestionIndex) btn.classList.add('current');
+                if (userAnswers[q.id] !== undefined && userAnswers[q.id] !== '') {
+                    btn.classList.add('answered');
+                    answeredCount++;
+                }
+                if (flaggedQuestions.has(q.id)) {
+                    btn.classList.add('flagged');
+                }
+            });
+            document.getElementById('navStatsPill').textContent = answeredCount + ' / ' + examQuestions.length;
+        }
+
+        function promptSubmitModal() {
+            const total = examQuestions.length;
+            const answered = Object.keys(userAnswers).filter(k => userAnswers[k] !== undefined && userAnswers[k] !== '').length;
+            const unanswered = total - answered;
+
+            document.getElementById('modalAnsweredCount').textContent = answered;
+            document.getElementById('modalUnansweredCount').textContent = unanswered;
+
+            const modalBody = document.getElementById('submitModalBody');
+            if (unanswered > 0) {
+                modalBody.innerHTML = 'تنبيه: لديك <strong>' + unanswered + '</strong> سؤال لم تقم بالإجابة عليها بعد. هل ترغب بالتسليم النهائي الآن؟';
+            } else {
+                modalBody.innerHTML = 'رائع! لقد قمت بالإجابة على جميع الأسئلة. هل أنت متأكد من تسليم الإجابات لبدء التصحيح الفوري؟';
+            }
+
+            document.getElementById('submitModal').classList.add('active');
+        }
+
+        function closeSubmitModal() {
+            document.getElementById('submitModal').classList.remove('active');
+        }
+
+        function confirmExitExam() {
+            if (confirm('هل ترغب بالخروج من الامتحان؟ سيتم حفظ تقدمك الحالي لاستئنافه لاحقاً.')) {
+                clearInterval(timerInterval);
+                saveExamState();
+                resetToSetup();
+            }
+        }
+
+        function resetToSetup() {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById('viewSetup').classList.add('active');
+            document.getElementById('exitExamBtn').style.display = 'none';
+            checkSavedSession();
+        }
+
+        function normalizeAnswer(str) {
+            if (typeof str !== 'string') return str;
+            return str.trim().toUpperCase().replace(/^0X/, '').replace(/^0+/, '');
+        }
+
+        function finalizeSubmission() {
+            clearInterval(timerInterval);
+            closeSubmitModal();
+            isSubmitted = true;
+            localStorage.removeItem('cs431_exam_active_state');
+
+            let correctCount = 0;
+            let unitStats = {
+                1: { total: 0, correct: 0 },
+                2: { total: 0, correct: 0 },
+                3: { total: 0, correct: 0 },
+                4: { total: 0, correct: 0 }
+            };
+
+            const resultsData = examQuestions.map(q => {
+                unitStats[q.unit].total++;
+                const uAns = userAnswers[q.id];
+                let isCorrect = false;
+                let status = 'skipped';
+
+                if (uAns !== undefined && uAns !== '') {
+                    if (q.options && q.options.length > 0) {
+                        isCorrect = (uAns === q.correct_answer);
+                    } else if (q.accepted_answers) {
+                        const cleanUAns = normalizeAnswer(String(uAns));
+                        const cleanAccepted = (q.accepted_answers || []).map(a => normalizeAnswer(String(a)));
+                        isCorrect = cleanAccepted.includes(cleanUAns);
+                    }
+                    status = isCorrect ? 'correct' : 'incorrect';
+                }
+
+                if (isCorrect) {
+                    correctCount++;
+                    unitStats[q.unit].correct++;
+                }
+
+                return {
+                    question: q,
+                    userAnswer: uAns,
+                    isCorrect: isCorrect,
+                    status: status
+                };
+            });
+
+            showResultsView(resultsData, correctCount, unitStats);
+        }
+
+        function showResultsView(results, correctCount, unitStats) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById('viewResults').classList.add('active');
+            document.getElementById('exitExamBtn').style.display = 'none';
+
+            const total = examQuestions.length;
+            const percent = Math.round((correctCount / total) * 100);
+
+            document.getElementById('scoreCircle').style.setProperty('--percent', percent);
+            document.getElementById('resPercent').textContent = percent + '%';
+            document.getElementById('resScoreRaw').textContent = correctCount + ' / ' + total;
+
+            const gradeBadge = document.getElementById('resGradeBadge');
+            let grade = 'راسب (F)';
+            let gradeColor = 'var(--danger)';
+            if (percent >= 90) { grade = 'ممتاز مرتفع (A+)'; gradeColor = 'var(--success)'; }
+            else if (percent >= 85) { grade = 'ممتاز (A)'; gradeColor = 'var(--success)'; }
+            else if (percent >= 80) { grade = 'جيد جداً مرتفع (B+)'; gradeColor = 'var(--primary)'; }
+            else if (percent >= 75) { grade = 'جيد جداً (B)'; gradeColor = 'var(--primary)'; }
+            else if (percent >= 70) { grade = 'جيد مرتفع (C+)'; gradeColor = 'var(--warning)'; }
+            else if (percent >= 60) { grade = 'مقبول (D)'; gradeColor = 'var(--warning)'; }
+
+            gradeBadge.textContent = grade;
+            gradeBadge.style.backgroundColor = gradeColor;
+            document.getElementById('resModelBadge').textContent = activeModel.title_ar;
+
+            const name = document.getElementById('studentName').value.trim() || 'طالب برمجة النظم';
+            document.getElementById('resStudentTitle').textContent = percent >= 60 ? 'مبارك النجاح، يا ' + name + '!' : 'حاول مرة أخرى، يا ' + name;
+
+            document.getElementById('statCorrect').textContent = correctCount;
+            document.getElementById('statIncorrect').textContent = results.filter(r => r.status === 'incorrect').length;
+            document.getElementById('statSkipped').textContent = results.filter(r => r.status === 'skipped').length;
+
+            const timeSpentSecs = totalExamSeconds - remainingSeconds;
+            const spentMins = Math.floor(timeSpentSecs / 60);
+            const spentSecs = timeSpentSecs % 60;
+            document.getElementById('statTimeSpent').textContent = spentMins + ' دقيقة و ' + spentSecs + ' ثانية';
+
+            let minUnit = 1;
+            let minPct = 101;
+            for (let u = 1; u <= 4; u++) {
+                const p = unitStats[u].total > 0 ? (unitStats[u].correct / unitStats[u].total) * 100 : 0;
+                if (p < minPct) {
+                    minPct = p;
+                    minUnit = u;
+                }
+            }
+
+            const unitAdvice = {
+                1: 'يُنصح بمراجعة بتات العنونة (n, i, x, b, p, e) وطريقة حساب الإزاحة بمكمل الاثنين (2's complement) في الوحدة الأولى.',
+                2: 'يُنصح بمراجعة توجيهات المجمع (RESW, RESB, BYTE) ودور Pass 1 و Pass 2 وجداول SYMTAB و OPTAB في ملخص الوحدة الثانية.',
+                3: 'يُنصح بمراجعة قواعد تقسيم سجلات النص (T-Records) وحساب أنصاف البايتات لسجلات M (M00000705) في الوحدة الثالثة.',
+                4: 'يُنصح بالتركيز على جدول ESTAB وحساب CSADDR والفرق بين Linkage Editor و Linking Loader في الوحدة الرابعة.'
+            };
+
+            document.getElementById('resPedagogicalDesc').innerHTML = 
+                'درجتك الإجمالية هي <strong>' + percent + '%</strong>. ' +
+                (minPct < 70 ? 'أظهر التحليل حاجتك لتعزيز الاستيعاب في <strong>الوحدة ' + minUnit + '</strong> (' + Math.round(minPct) + '%). ' + unitAdvice[minUnit] : 'أداء أكاديمي استثنائي ومستوى جاهزية عالٍ جداً للاختبار النهائي!');
+
+            const unitNames = {
+                1: 'الوحدة 1: معمارية الآلة (SIC & SIC/XE)',
+                2: 'الوحدة 2: لغة التجميع وتصميم المجمع',
+                3: 'الوحدة 3: بنية وسجلات برنامج الكائن',
+                4: 'الوحدة 4: برامج التحميل والربط (Loaders & Linkers)'
+            };
+            const unitProgressEl = document.getElementById('unitProgressBars');
+            unitProgressEl.innerHTML = '';
+            for (let u = 1; u <= 4; u++) {
+                const uTot = unitStats[u].total;
+                const uCor = unitStats[u].correct;
+                const uPct = uTot > 0 ? Math.round((uCor / uTot) * 100) : 0;
+                
+                const row = document.createElement('div');
+                row.className = 'unit-progress-row';
+                row.innerHTML = 
+                    '<div class="unit-progress-header">' +
+                        '<span><strong>' + unitNames[u] + '</strong></span>' +
+                        '<span>' + uCor + ' / ' + uTot + ' (' + uPct + '%)</span>' +
+                    '</div>' +
+                    '<div class="progress-track">' +
+                        '<div class="progress-fill" style="width: ' + uPct + '%; background-color: ' + (uPct >= 80 ? 'var(--success)' : (uPct >= 50 ? 'var(--warning)' : 'var(--danger)')) + ';"></div>' +
+                    '</div>';
+                unitProgressEl.appendChild(row);
+            }
+
+            window.currentResults = results;
+            renderReviewCards('all');
+        }
+
+        function setReviewFilter(filter) {
+            activeFilter = filter;
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            renderReviewCards(filter);
+        }
+
+        function renderReviewCards(filter) {
+            const listEl = document.getElementById('reviewCardsList');
+            listEl.innerHTML = '';
+
+            let filtered = window.currentResults || [];
+            if (filter === 'mistakes') {
+                filtered = filtered.filter(r => r.status === 'incorrect');
+            } else if (filter === 'skipped') {
+                filtered = filtered.filter(r => r.status === 'skipped');
+            } else if (filter === 'u1') {
+                filtered = filtered.filter(r => r.question.unit === 1);
+            } else if (filter === 'u2') {
+                filtered = filtered.filter(r => r.question.unit === 2);
+            } else if (filter === 'u3') {
+                filtered = filtered.filter(r => r.question.unit === 3);
+            } else if (filter === 'u4') {
+                filtered = filtered.filter(r => r.question.unit === 4);
+            }
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = '<div style="text-align:center; padding: 40px; color: var(--text-secondary); background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border-color);">' +
+                    '<h3>لا توجد أسئلة تطابق هذا التصنيف</h3>' +
+                    '<p style="margin-top:8px;">تهانينا! لم تسجل أي أخطاء في هذا القسم.</p>' +
+                '</div>';
+                return;
+            }
+
+            filtered.forEach((r, idx) => {
+                const q = r.question;
+                const card = document.createElement('div');
+                card.className = 'review-card ' + r.status;
+
+                let statusBadge = '<span class="badge" style="background-color: var(--success); color: white;">إجابة صحيحة ✓</span>';
+                if (r.status === 'incorrect') {
+                    statusBadge = '<span class="badge" style="background-color: var(--danger); color: white;">إجابة خاطئة ✗</span>';
+                } else if (r.status === 'skipped') {
+                    statusBadge = '<span class="badge" style="background-color: var(--warning); color: white;">تم تخطي السؤال ⚐</span>';
+                }
+
+                let userAnsText = 'لم تتم الإجابة';
+                if (r.userAnswer !== undefined && r.userAnswer !== '') {
+                    if (q.options && q.options.length > 0) {
+                        userAnsText = q.options[r.userAnswer] || r.userAnswer;
+                    } else {
+                        userAnsText = r.userAnswer;
+                    }
+                }
+
+                let modelAnsText = '';
+                if (q.options && q.options.length > 0) {
+                    modelAnsText = q.options[q.correct_answer];
+                } else if (q.accepted_answers) {
+                    modelAnsText = (q.accepted_answers || []).join(' أو ');
+                }
+
+                card.innerHTML = 
+                    '<div class="review-header">' +
+                        '<div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">' +
+                            '<strong>سؤال رقم ' + q.id + '</strong>' +
+                            '<span class="badge badge-unit">الوحدة ' + q.unit + '</span>' +
+                            '<span class="badge">' + q.topic + '</span>' +
+                        '</div>' +
+                        statusBadge +
+                    '</div>' +
+                    '<h4 style="font-size: 1.05rem; margin-bottom: 12px; color: var(--text-primary);">' + q.question_ar + '</h4>' +
+                    (q.code_snippet ? '<div class="code-box">' + q.code_snippet + '</div>' : '') +
+                    '<div class="answer-compare-grid">' +
+                        '<div class="answer-box user-box ' + r.status + '">' +
+                            '<div class="answer-box-label">' + (r.isCorrect ? 'إجابتك (صحيحة):' : 'إجابتك:') + '</div>' +
+                            '<div class="answer-box-content">' + userAnsText + '</div>' +
+                        '</div>' +
+                        '<div class="answer-box model-box">' +
+                            '<div class="answer-box-label" style="color:var(--primary);">الإجابة النموذجية المعتمدة:</div>' +
+                            '<div class="answer-box-content">' + modelAnsText + '</div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="explanation-card">' +
+                        '<h4>' +
+                            '<svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>' +
+                            'الحل الأكاديمي المفصل وخطوات التفكير:' +
+                        '</h4>' +
+                        '<p>' + q.explanation_ar + '</p>' +
+                        '<div class="reference-pills">' +
+                            '<span class="ref-pill">كتاب المرجع: ' + q.source_book + '</span>' +
+                            '<span class="ref-pill">المحاضرة: ' + q.source_lecture + '</span>' +
+                            '<span class="ref-pill">امتحان سابق: ' + q.source_exam + '</span>' +
+                        '</div>' +
+                    '</div>';
+
+                listEl.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
